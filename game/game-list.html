@@ -2,322 +2,500 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Web Game Projects</title>
-    <meta name="color-scheme" content="light only" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>KDY STATION | Web Game Console</title>
+    <meta name="color-scheme" content="dark" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" href="data:," />
-    <!-- 포트폴리오 아이콘(파비콘) 자동 생성 스크립트 -->
-    <script>
-      (function setPortfolioFavicon() {
-        const canvas = document.createElement("canvas");
-        canvas.width = 64;
-        canvas.height = 64;
-        const ctx = canvas.getContext("2d");
-
-        // 1. 배경 (둥근 사각형 - 어두운 회색)
-        ctx.fillStyle = "#333";
-        ctx.beginPath();
-        // 브라우저 호환성을 위해 roundRect가 없으면 rect로 대체
-        if (ctx.roundRect) {
-          ctx.roundRect(4, 4, 56, 56, 16);
-        } else {
-          ctx.rect(4, 4, 56, 56);
-        }
-        ctx.fill();
-
-        // 2. 텍스트 (P - 흰색)
-        ctx.fillStyle = "white";
-        ctx.font = "bold 40px sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText("P", 32, 34); // 중앙 정렬
-
-        // 3. 파비콘 적용
-        let link = document.querySelector("link[rel~='icon']");
-        if (!link) {
-          link = document.createElement("link");
-          link.rel = "icon";
-          document.head.appendChild(link);
-        }
-        link.href = canvas.toDataURL();
-      })();
-    </script>
+    <link rel="icon" type="image/png" href="../asset/favicon.png" />
+    <link rel="shortcut icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" href="../asset/logo.png" />
     <style>
-      * {
-        box-sizing: border-box;
+      :root {
+        --c1: #11998e;
+        --c2: #38ef7d;
+        --ink: #f5f7fb;
+        --mute: rgba(245, 247, 251, 0.62);
+        --tile: clamp(150px, 17vw, 240px);
+        --gap: clamp(16px, 2vw, 30px);
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
       }
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        background: linear-gradient(-45deg, #1a1a2e, #16213e, #243b55, #1a1a2e);
-        background-size: 400% 400%;
-        animation: gradientBG 15s ease infinite;
-        color: white;
-        font-family: "Noto Sans KR", sans-serif;
-        color-scheme: light;
-      }
+      * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+      html, body { height: 100%; overflow: hidden; background: #05060a; color: var(--ink); font-family: "Noto Sans KR", "Space Grotesk", system-ui, sans-serif; user-select: none; }
+      button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 
-      @keyframes gradientBG {
-        0% {
-          background-position: 0% 50%;
-        }
-        50% {
-          background-position: 100% 50%;
-        }
-        100% {
-          background-position: 0% 50%;
-        }
-      }
+      /* ---------------- Boot screen ---------------- */
+      #boot { position: fixed; inset: 0; z-index: 100; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; cursor: pointer; transition: opacity 0.9s ease, visibility 0.9s; }
+      #boot.gone { opacity: 0; visibility: hidden; }
+      .boot-logo { position: relative; width: 120px; height: 120px; display: grid; place-items: center; }
+      .boot-logo::before, .boot-logo::after { content: ""; position: absolute; inset: 0; border-radius: 30px; border: 2px solid rgba(255, 255, 255, 0.85); animation: bootRing 2.4s ease-out infinite; }
+      .boot-logo::after { animation-delay: 1.2s; }
+      @keyframes bootRing { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(1.9); opacity: 0; } }
+      .boot-logo b { position: relative; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 2.6rem; letter-spacing: -0.04em; }
+      .boot-name { font-family: "Space Grotesk", sans-serif; font-size: 1.1rem; letter-spacing: 0.7em; padding-left: 0.7em; opacity: 0.9; }
+      .boot-press { font-size: 0.85rem; letter-spacing: 0.28em; color: var(--mute); animation: blink 1.6s ease-in-out infinite; }
+      @keyframes blink { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
 
-      .container {
-        text-align: center;
-        padding: 40px;
-        background: rgba(255, 255, 255, 0.05);
-        border-radius: 20px;
-        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-        backdrop-filter: blur(4px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        max-width: 1200px;
-        width: 90%;
-      }
+      /* ---------------- Console shell ---------------- */
+      #console { position: fixed; inset: 0; opacity: 0; transition: opacity 1s ease 0.2s; display: flex; flex-direction: column; overflow: hidden; }
+      body.ready #console { opacity: 1; }
 
-      h1 {
-        margin-bottom: 40px;
-        font-size: 2.5rem;
-        font-weight: 900;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-        background: linear-gradient(to right, #fff, #aaa);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
+      .bg { position: absolute; inset: -6%; background-size: cover; background-position: center; filter: blur(46px) saturate(1.25) brightness(0.55); transform: scale(1.1); opacity: 0; transition: opacity 0.8s ease; }
+      .bg.show { opacity: 1; }
+      .bg-tint { position: absolute; inset: 0; background:
+        radial-gradient(ellipse at 20% 30%, color-mix(in srgb, var(--c2) 38%, transparent), transparent 55%),
+        radial-gradient(ellipse at 85% 85%, color-mix(in srgb, var(--c1) 45%, transparent), transparent 55%),
+        linear-gradient(180deg, rgba(4, 5, 10, 0.5), rgba(4, 5, 10, 0.78)); transition: background 0.8s ease; }
+      .bg-grid { position: absolute; inset: 0; opacity: 0.07; background-image: linear-gradient(rgba(255,255,255,0.7) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.7) 1px, transparent 1px); background-size: 56px 56px; mask-image: linear-gradient(to bottom, transparent, #000 40%, #000 80%, transparent); }
 
-      .game-list {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 25px;
-        padding: 20px;
-        width: 100%;
-      }
+      /* top bar */
+      .topbar { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: max(22px, env(safe-area-inset-top)) clamp(20px, 4vw, 56px) 0; }
+      .brand { display: flex; align-items: center; gap: 12px; font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: 0.18em; font-size: 0.9rem; }
+      .brand i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #fff; color: #05060a; font-style: normal; font-size: 0.8rem; letter-spacing: -0.02em; }
+      .status { display: flex; align-items: center; gap: 18px; font-size: 0.85rem; color: var(--mute); }
+      .status .clock { font-family: "Space Grotesk", sans-serif; font-weight: 500; color: var(--ink); font-size: 1.05rem; letter-spacing: 0.04em; }
+      .ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--c2), var(--c1)); display: grid; place-items: center; color: #05060a; font-weight: 900; font-size: 0.8rem; border: 2px solid rgba(255,255,255,0.8); transition: background 0.6s; }
+      .back { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.25); font-size: 0.8rem; color: var(--ink); text-decoration: none; transition: background 0.25s; }
+      .back:hover { background: rgba(255,255,255,0.14); }
 
-      .game-card {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-decoration: none;
-        color: white;
-        padding: 20px;
-        border-radius: 15px;
-        transition: all 0.3s ease;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        height: 250px;
-        opacity: 0.85;
-      }
+      /* hero info */
+      .info { position: relative; z-index: 5; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 clamp(20px, 6vw, 96px) clamp(18px, 3vh, 36px); min-height: 0; }
+      .info-inner { transition: opacity 0.35s ease, transform 0.5s var(--ease); }
+      .info-inner.swap { opacity: 0; transform: translateY(14px); }
+      .counter { font-family: "Space Grotesk", sans-serif; font-size: 0.8rem; letter-spacing: 0.3em; color: var(--mute); margin-bottom: 10px; }
+      .counter b { color: var(--ink); font-weight: 700; }
+      .title { font-size: clamp(2.4rem, 6.4vw, 5.6rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1.02; text-shadow: 0 6px 40px rgba(0,0,0,0.5); }
+      .genre { display: inline-block; margin-top: 14px; padding: 5px 14px; border-radius: 999px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); font-size: 0.78rem; letter-spacing: 0.12em; backdrop-filter: blur(8px); }
+      .desc { margin-top: 14px; max-width: 520px; font-size: clamp(0.95rem, 1.4vw, 1.1rem); color: var(--mute); font-weight: 300; }
+      .play-btn { margin-top: 24px; display: inline-flex; align-items: center; gap: 12px; padding: 14px 34px 14px 26px; border-radius: 999px; background: #fff; color: #05060a; font-weight: 700; font-size: 1.05rem; box-shadow: 0 10px 40px rgba(0,0,0,0.4); transition: transform 0.3s var(--ease), box-shadow 0.3s; }
+      .play-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 16px 50px rgba(0,0,0,0.5); }
+      .play-btn svg { width: 20px; height: 20px; fill: currentColor; }
 
-      .game-card:hover {
-        transform: translateY(-10px);
-        opacity: 1;
-        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
-        border-color: rgba(255, 255, 255, 0.8);
-      }
+      /* shelf */
+      .shelf { position: relative; z-index: 5; height: calc(var(--tile) * 1.55); flex-shrink: 0; overflow: hidden; }
+      .track { position: absolute; left: 0; top: 0; display: flex; gap: var(--gap); padding-top: calc(var(--tile) * 0.14); transition: transform 0.65s var(--ease); will-change: transform; }
+      .tile { position: relative; flex: 0 0 var(--tile); width: var(--tile); text-align: left; transition: transform 0.5s var(--ease), opacity 0.4s; opacity: 0.62; transform-origin: bottom center; }
+      .tile.sel { opacity: 1; transform: translateY(calc(var(--tile) * -0.1)) scale(1.14); z-index: 2; }
+      .cover { position: relative; width: var(--tile); height: var(--tile); border-radius: 22px; overflow: hidden; display: grid; place-items: center; font-size: calc(var(--tile) * 0.42); background: linear-gradient(135deg, var(--a), var(--b)); box-shadow: 0 14px 30px rgba(0,0,0,0.45); outline: 3px solid transparent; outline-offset: 4px; transition: outline-color 0.3s, box-shadow 0.4s; }
+      .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, transparent 40%); pointer-events: none; }
+      .tile.sel .cover { outline-color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,0.4), 0 24px 70px color-mix(in srgb, var(--a) 70%, transparent), 0 14px 30px rgba(0,0,0,0.5); animation: pulse 2.4s ease-in-out infinite; }
+      @keyframes pulse { 50% { outline-offset: 7px; } }
+      .tile .name { margin-top: 14px; font-size: 0.9rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .tile.sel .name { margin-top: 18px; }
 
-      .game-card .icon {
-        font-size: 60px;
-        margin-right: 0;
-        margin-bottom: 20px;
-      }
+      /* hint bar */
+      .hints { position: relative; z-index: 5; display: flex; justify-content: center; gap: clamp(18px, 3vw, 44px); padding: 14px 20px max(18px, env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.25); backdrop-filter: blur(10px); font-size: 0.82rem; color: var(--mute); }
+      .hints span { display: inline-flex; align-items: center; gap: 10px; }
+      .key { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.6); color: var(--ink); font-weight: 700; font-size: 0.72rem; }
+      .key.sq { border-radius: 7px; }
 
-      .game-card .info {
-        text-align: center;
-      }
+      /* ---------------- Launch overlay ---------------- */
+      #launch { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; visibility: hidden; opacity: 0; background: #05060a; transition: opacity 0.55s ease, visibility 0.55s; }
+      body.launching #launch { visibility: visible; opacity: 1; }
+      #launch .l-bg { position: absolute; inset: -8%; background-size: cover; background-position: center; filter: blur(50px) brightness(0.5) saturate(1.3); transform: scale(1.1); }
+      #launch .l-tint { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--c2) 35%, transparent), rgba(4,5,10,0.85) 70%); }
+      .l-cover { position: relative; width: clamp(150px, 22vw, 240px); aspect-ratio: 1; border-radius: 26px; overflow: hidden; display: grid; place-items: center; font-size: 5rem; background: linear-gradient(135deg, var(--c1), var(--c2)); box-shadow: 0 30px 90px rgba(0,0,0,0.6); transform: scale(0.8); transition: transform 1.4s var(--ease); }
+      body.launching .l-cover { transform: scale(1); }
+      .l-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .l-title { position: relative; font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 900; letter-spacing: -0.02em; }
+      .l-sub { position: relative; font-size: 0.8rem; letter-spacing: 0.3em; color: var(--mute); animation: blink 1.4s ease-in-out infinite; }
+      .l-bar { position: relative; width: clamp(180px, 26vw, 300px); height: 4px; border-radius: 4px; background: rgba(255,255,255,0.18); overflow: hidden; }
+      .l-bar i { display: block; height: 100%; width: 0; border-radius: 4px; background: #fff; box-shadow: 0 0 14px #fff; }
+      body.launching .l-bar i { width: 100%; transition: width 1.9s cubic-bezier(0.3, 0.1, 0.2, 1); }
 
-      .game-card .title {
-        display: block;
-        font-size: 1.5rem;
-        font-weight: 700;
-        margin-bottom: 5px;
+      /* ---------------- Responsive ---------------- */
+      @media (max-width: 700px) {
+        :root { --tile: 138px; }
+        .status .wifi, .status .batt { display: none; }
+        .hints .h-opt { display: none; }
+        .desc { font-size: 0.9rem; }
       }
-
-      .game-card .desc {
-        display: block;
-        font-size: 0.9rem;
-        opacity: 0.8;
+      @media (max-height: 560px) {
+        .desc, .genre { display: none; }
+        .title { font-size: 2rem; }
+        .play-btn { margin-top: 12px; padding: 10px 24px 10px 20px; }
       }
-
-      /* 라이어 룰렛 스타일 */
-      .liar {
-        background: linear-gradient(45deg, #8e0e00, #1f1c18);
-      }
-      .liar:hover {
-        border-color: #ff5252;
-      }
-
-      /* 수박 게임 스타일 */
-      .suika {
-        background: linear-gradient(45deg, #11998e, #38ef7d);
-      }
-      .suika:hover {
-        border-color: #69f0ae;
-      }
-
-      /* 포켓볼 스타일 */
-      .pocketball {
-        background: linear-gradient(45deg, #6a11cb, #2575fc);
-      }
-      .pocketball:hover {
-        border-color: #a18cd1;
-      }
-
-      /* 스노우 폴 스타일 */
-      .snowfall {
-        background: linear-gradient(45deg, #1e3c72, #2a5298);
-      }
-      .snowfall:hover {
-        border-color: #4fc3f7;
-      }
-
-      /* 캣 피싱 스타일 */
-      .catfishing {
-        background: linear-gradient(45deg, #e65c00, #f9d423);
-      }
-      .catfishing:hover {
-        border-color: #ffd54f;
-      }
-
-      /* 테트리스 스타일 */
-      .tetris {
-        background: linear-gradient(45deg, #8a2387, #e94057, #f27121);
-      }
-      .tetris:hover {
-        border-color: #f27121;
-      }
-
-      /* 요트 다이스 스타일 */
-      .yacht {
-        background: linear-gradient(45deg, #00b4db, #0083b0);
-      }
-      .yacht:hover {
-        border-color: #00b4db;
+      @media (prefers-reduced-motion: reduce) {
+        .tile, .track, .info-inner { transition: none; }
+        .boot-logo::before, .boot-logo::after { animation: none; }
       }
     </style>
   </head>
   <body>
-    <div class="container">
-      <h1>🎮 GAME PROJECT</h1>
-      <div class="game-list">
-        <a href="./suika/suika.html" class="game-card suika">
-          <span class="icon">🍉</span>
-          <div class="info">
-            <span class="title">수박 게임</span>
-            <span class="desc">과일을 합쳐 수박을 만들어보세요!</span>
-          </div>
-        </a>
-        <a href="./liars-roulette/liars-roulette.html" class="game-card liar">
-          <span class="icon">🔫</span>
-          <div class="info">
-            <span class="title">라이어 룰렛</span>
-            <span class="desc">심리전과 운의 대결, 최후의 승자는?</span>
-          </div>
-        </a>
-
-        <a href="./pocket-ball/pocket-ball.html" class="game-card pocketball">
-          <span class="icon">🎱</span>
-          <div class="info">
-            <span class="title">포켓볼</span>
-            <span class="desc">정교한 샷으로 공을 넣으세요!</span>
-          </div>
-        </a>
-        <a href="./tetris/tetris.html" class="game-card tetris">
-          <span class="icon">🧱</span>
-          <div class="info">
-            <span class="title">테트리스</span>
-            <span class="desc">블록을 맞춰 줄을 없애보세요!</span>
-          </div>
-        </a>
-        <a href="./yacht-dice/yacht.html" class="game-card yacht">
-          <span class="icon">🎲</span>
-          <div class="info">
-            <span class="title">요트 다이스</span>
-            <span class="desc">주사위를 굴려 최고 점수를 달성하세요!</span>
-          </div>
-        </a>
-        <a href="https://kdy20716.github.io/ski-3d-game/" class="game-card snowfall">
-          <span class="icon">⛷️</span>
-          <div class="info">
-            <span class="title">Snowfall</span>
-            <span class="desc">설원을 질주하는 3D 스키 액션 게임!</span>
-          </div>
-        </a>
-        <a href="https://kdy20716.github.io/CatFishing/" class="game-card catfishing">
-          <span class="icon">🎣</span>
-          <div class="info">
-            <span class="title">CatFishing</span>
-            <span class="desc">물고기를 낚고 상점을 이용하는 힐링 낚시 게임!</span>
-          </div>
-        </a>
-      </div>
+    <!-- Boot -->
+    <div id="boot">
+      <div class="boot-logo"><img src="../asset/logo.png" alt="KDY" style="width: 84px; height: 84px; border-radius: 20px; object-fit: cover; box-shadow: 0 0 35px rgba(200,255,0,0.4); border: 1.5px solid rgba(200,255,0,0.55);" /></div>
+      <div class="boot-name">KDY STATION</div>
+      <div class="boot-press">PRESS ANY BUTTON</div>
     </div>
+
+    <!-- Console home -->
+    <div id="console">
+      <div class="bg" id="bgA"></div>
+      <div class="bg" id="bgB"></div>
+      <div class="bg-tint" id="tint"></div>
+      <div class="bg-grid"></div>
+
+      <header class="topbar">
+        <div class="brand"><i>KDY</i><span>STATION</span></div>
+        <div class="status">
+          <svg class="ico wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>
+          <svg class="ico batt" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 10.5v3"/><path d="M5 10v4M8 10v4M11 10v4M14 10v4" /></svg>
+          <span class="clock" id="clock">--:--</span>
+          <div class="avatar" id="avatar" style="overflow:hidden; padding:0; border: 1.5px solid rgba(200,255,0,0.5);"><img src="../asset/logo.png" alt="KDY" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" /></div>
+          <a class="back" href="../index.html">← Portfolio</a>
+        </div>
+      </header>
+
+      <section class="info">
+        <div class="info-inner" id="infoInner">
+          <div class="counter" id="counter"></div>
+          <h1 class="title" id="title"></h1>
+          <span class="genre" id="genre"></span>
+          <p class="desc" id="desc"></p>
+          <button class="play-btn" id="playBtn">
+            <svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
+            게임 시작
+          </button>
+        </div>
+      </section>
+
+      <section class="shelf" id="shelf"><div class="track" id="track"></div></section>
+
+      <footer class="hints">
+        <span><i class="key sq">◀ ▶</i> 선택</span>
+        <span><i class="key">A</i> 시작 <small class="h-opt">(Enter)</small></span>
+        <span class="h-opt"><i class="key">B</i> 포트폴리오 <small>(Esc)</small></span>
+      </footer>
+    </div>
+
+    <!-- Launch -->
+    <div id="launch">
+      <div class="l-bg" id="lBg"></div>
+      <div class="l-tint"></div>
+      <div class="l-cover" id="lCover"></div>
+      <div class="l-title" id="lTitle"></div>
+      <div class="l-bar"><i></i></div>
+      <div class="l-sub">NOW LOADING</div>
+    </div>
+
     <script>
-      // 간단한 효과음 생성기 (Web Audio API)
-      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      // ---------- Game library ----------
+      const GAMES = [
+        { name: "수박 게임", emoji: "🍉", genre: "PUZZLE", desc: "과일을 합쳐 수박을 만들어보세요!", url: "./suika/suika.html", img: "../asset/suika.png", c1: "#11998e", c2: "#38ef7d" },
+        { name: "라이어 룰렛", emoji: "🔫", genre: "PSYCHOLOGY", desc: "심리전과 운의 대결, 최후의 승자는?", url: "./liars-roulette/liars-roulette.html", img: "../asset/liars_roulette.png", c1: "#8e0e00", c2: "#ff5252" },
+        { name: "포켓볼", emoji: "🎱", genre: "SPORTS", desc: "정교한 샷으로 공을 넣으세요!", url: "./pocket-ball/pocket-ball.html", img: "../asset/pocketball.jpg", c1: "#6a11cb", c2: "#2575fc" },
+        { name: "테트리스", emoji: "🧱", genre: "PUZZLE · 2P", desc: "블록을 맞춰 줄을 없애보세요!", url: "./tetris/tetris.html", img: "../asset/tetris.png", c1: "#8a2387", c2: "#f27121" },
+        { name: "요트 다이스", emoji: "🎲", genre: "BOARD", desc: "주사위를 굴려 최고 점수를 달성하세요!", url: "./yacht-dice/yacht.html", img: "../asset/yacht_dice.png", c1: "#0083b0", c2: "#00b4db" },
+        { name: "Snowfall", emoji: "⛷️", genre: "3D ACTION", desc: "설원을 질주하는 3D 스키 액션 게임!", url: "https://kdy20716.github.io/ski-3d-game/", img: "../asset/SNOWFALL.png", c1: "#1e3c72", c2: "#4fc3f7" },
+        { name: "CatFishing", emoji: "🎣", genre: "HEALING", desc: "물고기를 낚고 상점을 이용하는 힐링 낚시 게임!", url: "https://kdy20716.github.io/CatFishing/", img: "../asset/catfishing.png", c1: "#e65c00", c2: "#f9d423" },
+      ];
 
-      function playTone(freq, type, duration) {
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume();
+      // ---------- Audio (Signature Console Sound Engine) ----------
+      let actx = null, masterBus = null;
+      function ensureAudio() {
+        if (!actx) {
+          actx = new (window.AudioContext || window.webkitAudioContext)();
+          // Master compressor + subtle stereo space
+          const comp = actx.createDynamicsCompressor();
+          comp.threshold.value = -14;
+          comp.ratio.value = 3;
+          comp.connect(actx.destination);
+
+          const delayL = actx.createDelay(0.5);
+          const delayR = actx.createDelay(0.5);
+          const fb = actx.createGain();
+          const wet = actx.createGain();
+          const damp = actx.createBiquadFilter();
+          delayL.delayTime.value = 0.11;
+          delayR.delayTime.value = 0.165;
+          fb.gain.value = 0.28;
+          wet.gain.value = 0.22;
+          damp.type = "lowpass";
+          damp.frequency.value = 2400;
+
+          masterBus = actx.createGain();
+          masterBus.gain.value = 0.9;
+          masterBus.connect(comp);
+          masterBus.connect(delayL);
+          delayL.connect(delayR);
+          delayR.connect(damp);
+          damp.connect(fb);
+          fb.connect(delayL);
+          damp.connect(wet);
+          wet.connect(comp);
         }
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
-        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(
-          0.01,
-          audioCtx.currentTime + duration,
-        );
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
+        if (actx.state === "suspended") actx.resume();
       }
 
-      // 호버 사운드 (가벼운 틱 소리)
-      function playHoverSound() {
-        playTone(800, "sine", 0.1);
+      function voice({ freq, to = null, start = 0, atk = 0.012, hold = 0.4, type = "sine", vol = 0.08, detune = 0, pan = 0, lp = 4000, lpTo = null }) {
+        if (!actx) return;
+        const t = actx.currentTime + start;
+        const o = actx.createOscillator();
+        const flt = actx.createBiquadFilter();
+        const g = actx.createGain();
+        const p = actx.createStereoPanner ? actx.createStereoPanner() : null;
+
+        o.type = type;
+        o.frequency.setValueAtTime(freq, t);
+        o.detune.setValueAtTime(detune, t);
+        if (to) o.frequency.exponentialRampToValueAtTime(to, t + hold);
+
+        flt.type = "lowpass";
+        flt.frequency.setValueAtTime(lp, t);
+        if (lpTo) flt.frequency.exponentialRampToValueAtTime(lpTo, t + hold);
+
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(vol, t + atk);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + hold);
+
+        o.connect(flt);
+        flt.connect(g);
+        if (p) { p.pan.setValueAtTime(pan, t); g.connect(p); p.connect(masterBus); }
+        else { g.connect(masterBus); }
+
+        o.start(t);
+        o.stop(t + hold + 0.04);
       }
 
-      // 클릭 사운드 (확인 비프음)
-      function playClickSound() {
-        playTone(600, "triangle", 0.15);
+      function noiseHit(start = 0, dur = 0.18, bpFreq = 1800, vol = 0.035) {
+        if (!actx) return;
+        const t = actx.currentTime + start;
+        const len = Math.floor(actx.sampleRate * dur);
+        const buf = actx.createBuffer(1, len, actx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.28));
+        const src = actx.createBufferSource();
+        const flt = actx.createBiquadFilter();
+        const g = actx.createGain();
+        src.buffer = buf;
+        flt.type = "bandpass";
+        flt.frequency.setValueAtTime(bpFreq, t);
+        flt.Q.value = 1.6;
+        g.gain.setValueAtTime(vol, t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        src.connect(flt); flt.connect(g); g.connect(masterBus);
+        src.start(t);
       }
 
-      const cards = document.querySelectorAll(".game-card");
+      const sfx = {
+        // KDY STATION Signature Sonic Logo:
+        // Deep hardware sub-pulse -> crisp 2-step studio interval (A2 -> E3/B3/F#4/A4) with warm filter bloom
+        boot() {
+          // 1) Tactile power-on transient & sub thump
+          noiseHit(0, 0.14, 2200, 0.04);
+          voice({ freq: 125, to: 44, start: 0, atk: 0.006, hold: 0.42, type: "sine", vol: 0.22, lp: 260 });
 
-      // 마우스 오버 및 클릭 시 사운드 재생 후 페이지 이동
-      cards.forEach((card) => {
-        card.addEventListener("mouseenter", () => {
-          playHoverSound();
+          // 2) First pulse: restrained deep fifth (A2 + E3)
+          voice({ freq: 110, start: 0.02, atk: 0.008, hold: 0.32, type: "triangle", vol: 0.11, lp: 900 });
+          voice({ freq: 164.81, start: 0.02, atk: 0.008, hold: 0.28, type: "sine", vol: 0.08, lp: 1400 });
+
+          // 3) Second pulse (0.19s): luminous signature studio chord (Asus2/maj9 sheen) with stereo chorus & filter sweep
+          voice({ freq: 55, start: 0.19, atk: 0.02, hold: 1.35, type: "sine", vol: 0.18, lp: 180 });
+          const chord = [
+            { f: 110.00, v: 0.07, p: 0 },      // A2
+            { f: 164.81, v: 0.065, p: -0.25 }, // E3
+            { f: 246.94, v: 0.06, p: 0.25 },   // B3 (9th)
+            { f: 329.63, v: 0.055, p: -0.45 }, // E4
+            { f: 440.00, v: 0.05, p: 0.45 },   // A4
+          ];
+          chord.forEach((n) => {
+            voice({ freq: n.f, start: 0.19, atk: 0.025, hold: 1.25, type: "sawtooth", vol: n.v, detune: -5, pan: n.p, lp: 2600, lpTo: 480 });
+            voice({ freq: n.f, start: 0.19, atk: 0.035, hold: 1.35, type: "triangle", vol: n.v * 0.9, detune: 5, pan: -n.p, lp: 3200, lpTo: 650 });
+          });
+          // Subtle high crystal harmonic
+          voice({ freq: 880, start: 0.195, atk: 0.005, hold: 0.55, type: "sine", vol: 0.035, lp: 4500 });
+        },
+        move() {
+          voice({ freq: 920, to: 680, start: 0, atk: 0.003, hold: 0.045, type: "triangle", vol: 0.055, lp: 2600 });
+          voice({ freq: 1840, start: 0.008, atk: 0.002, hold: 0.035, type: "sine", vol: 0.025, lp: 3800 });
+        },
+        ok() {
+          voice({ freq: 440, start: 0, atk: 0.004, hold: 0.12, type: "triangle", vol: 0.08, lp: 2400 });
+          voice({ freq: 659.25, start: 0.055, atk: 0.005, hold: 0.24, type: "triangle", vol: 0.09, lp: 3200 });
+        },
+        launch() {
+          noiseHit(0, 0.35, 1200, 0.045);
+          voice({ freq: 90, to: 38, start: 0, atk: 0.01, hold: 0.75, type: "sine", vol: 0.22, lp: 240 });
+          [220, 329.63, 440, 659.25].forEach((f, i) => {
+            voice({ freq: f * 0.5, to: f, start: 0.04 + i * 0.03, atk: 0.04, hold: 0.95, type: "sawtooth", vol: 0.045, detune: (i - 1.5) * 6, pan: (i - 1.5) * 0.25, lp: 900, lpTo: 3400 });
+          });
+        },
+      };
+
+      // ---------- Elements ----------
+      const $ = (id) => document.getElementById(id);
+      const track = $("track"), shelf = $("shelf"), infoInner = $("infoInner");
+      const bgs = [$("bgA"), $("bgB")];
+      let bgIdx = 0, cur = -1, busy = false, launching = false;
+
+      // ---------- Render tiles ----------
+      GAMES.forEach((g, i) => {
+        const t = document.createElement("button");
+        t.className = "tile";
+        t.style.setProperty("--a", g.c1);
+        t.style.setProperty("--b", g.c2);
+        t.innerHTML = `<div class="cover"><span>${g.emoji}</span><img src="${g.img}" alt="" loading="eager" onerror="this.remove()" /></div><div class="name">${g.name}</div>`;
+        t.addEventListener("click", () => {
+          ensureAudio();
+          if (i === cur) launch(i); else select(i);
         });
-        card.addEventListener("click", (e) => {
-          e.preventDefault();
-          playClickSound();
-
-          const href = card.getAttribute("href");
-          setTimeout(() => {
-            window.location.href = href;
-          }, 200);
-        });
+        track.appendChild(t);
       });
+      const tiles = Array.from(track.children);
+
+      // ---------- Selection ----------
+      function layout() {
+        const tw = tiles[0].offsetWidth;
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 24;
+        const center = shelf.clientWidth / 2;
+        const x = center - (cur * (tw + gap) + tw / 2);
+        track.style.transform = `translateX(${x}px)`;
+      }
+
+      function select(i, silent) {
+        const next = (i + GAMES.length) % GAMES.length;
+        if (next === cur) return;
+        const wrapped = Math.abs(next - cur) > 1 && cur !== -1 && Math.abs(i - cur) === 1;
+        const g = GAMES[next];
+        const first = cur === -1;
+        cur = next;
+        tiles.forEach((t, k) => t.classList.toggle("sel", k === cur));
+        layout();
+        document.documentElement.style.setProperty("--c1", g.c1);
+        document.documentElement.style.setProperty("--c2", g.c2);
+
+        // background crossfade
+        bgIdx = 1 - bgIdx;
+        bgs[bgIdx].style.backgroundImage = `url("${g.img}")`;
+        bgs[bgIdx].classList.add("show");
+        bgs[1 - bgIdx].classList.remove("show");
+
+        // info swap
+        const apply = () => {
+          $("counter").innerHTML = `<b>${String(cur + 1).padStart(2, "0")}</b> / ${String(GAMES.length).padStart(2, "0")}`;
+          $("title").textContent = g.name;
+          $("genre").textContent = g.genre;
+          $("desc").textContent = g.desc;
+          infoInner.classList.remove("swap");
+        };
+        if (first) apply(); else { infoInner.classList.add("swap"); setTimeout(apply, 220); }
+
+        if (!silent) sfx.move();
+      }
+
+      function move(d) {
+        if (launching) return;
+        ensureAudio();
+        select(cur + d);
+      }
+
+      // ---------- Launch ----------
+      function launch(i) {
+        if (launching) return;
+        launching = true;
+        const g = GAMES[i];
+        sfx.ok();
+        setTimeout(() => sfx.launch(), 150);
+        $("lTitle").textContent = g.name;
+        $("lBg").style.backgroundImage = `url("${g.img}")`;
+        $("lCover").innerHTML = `<span>${g.emoji}</span><img src="${g.img}" alt="" onerror="this.remove()" />`;
+        document.body.classList.add("launching");
+        setTimeout(() => { window.location.href = g.url; }, 2100);
+      }
+      $("playBtn").addEventListener("click", () => { ensureAudio(); launch(cur); });
+
+      // restore state when coming back via browser back (bfcache)
+      window.addEventListener("pageshow", (e) => {
+        if (e.persisted) {
+          launching = false;
+          document.body.classList.remove("launching");
+        }
+      });
+
+      // ---------- Input: keyboard ----------
+      let booted = false;
+      window.addEventListener("keydown", (e) => {
+        if (!booted) { startConsole(); return; }
+        switch (e.key) {
+          case "ArrowRight": case "d": e.preventDefault(); move(1); break;
+          case "ArrowLeft": case "a": e.preventDefault(); move(-1); break;
+          case "Enter": case " ": e.preventDefault(); launch(cur); break;
+          case "Escape": case "Backspace": window.location.href = "../index.html"; break;
+        }
+      });
+
+      // wheel
+      let wheelLock = false;
+      window.addEventListener("wheel", (e) => {
+        if (!booted || wheelLock) return;
+        const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        if (Math.abs(d) < 8) return;
+        wheelLock = true;
+        move(d > 0 ? 1 : -1);
+        setTimeout(() => (wheelLock = false), 260);
+      }, { passive: true });
+
+      // touch swipe
+      let sx = null;
+      window.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+      window.addEventListener("touchend", (e) => {
+        if (sx === null || !booted) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        if (Math.abs(dx) > 40) move(dx < 0 ? 1 : -1);
+        sx = null;
+      }, { passive: true });
+
+      // ---------- Input: gamepad ----------
+      const padState = { last: 0, a: false, b: false };
+      function pollPad() {
+        const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+        for (const p of pads) {
+          if (!p) continue;
+          const now = performance.now();
+          const anyBtn = p.buttons.some((b) => b.pressed);
+          if (!booted && anyBtn) { startConsole(); break; }
+          if (!booted) continue;
+          const left = p.buttons[14]?.pressed || p.axes[0] < -0.6;
+          const right = p.buttons[15]?.pressed || p.axes[0] > 0.6;
+          if ((left || right) && now - padState.last > 220) { move(left ? -1 : 1); padState.last = now; }
+          const a = p.buttons[0]?.pressed, b = p.buttons[1]?.pressed;
+          if (a && !padState.a) launch(cur);
+          if (b && !padState.b) window.location.href = "../index.html";
+          padState.a = a; padState.b = b;
+          break;
+        }
+        requestAnimationFrame(pollPad);
+      }
+      requestAnimationFrame(pollPad);
+
+      // ---------- Boot ----------
+      function startConsole() {
+        if (booted) return;
+        booted = true;
+        ensureAudio();
+        sfx.boot();
+        $("boot").classList.add("gone");
+        document.body.classList.add("ready");
+        setTimeout(layout, 50);
+      }
+      $("boot").addEventListener("click", startConsole);
+
+      // ---------- Clock ----------
+      function tick() {
+        const d = new Date();
+        $("clock").textContent = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+      }
+      tick(); setInterval(tick, 10000);
+
+      // ---------- Init ----------
+      select(0, true);
+      window.addEventListener("resize", layout);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
     </script>
   </body>
 </html>

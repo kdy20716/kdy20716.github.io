@@ -1,649 +1,582 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>김도연 포트폴리오 | Game & Web Developer</title>
-    
+
     <!-- Open Graph / Social Media Preview -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="김도연 포트폴리오 | Game & Web Developer" />
-    <meta property="og:description" content="게임 & VR 콘텐츠 디자인 전공 | 인터랙티브 웹 게임 및 웹 개발자 김도연의 포트폴리오입니다." />
-    <meta property="og:image" content="https://kdy20716.github.io/asset/profile.jpg" />
-    <meta property="og:url" content="https://kdy20716.github.io/" />
+    <meta property="og:description" content="게임 & VR 콘텐츠 디자인 전공 | 인터랙티브 웹 게임 및 웹 서비스 개발자 김도연의 포트폴리오입니다." />
+    <meta property="og:image" content="https://kdy20716.github.io/asset/og-preview.jpg" />
+    <meta property="og:image:secure_url" content="https://kdy20716.github.io/asset/og-preview.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:height" content="900" />
+    <meta property="og:image:alt" content="김도연 포트폴리오 메인 화면 미리보기" />
+    <meta property="og:url" content="https://kdy20716.github.io/" />
 
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="script.js"></script>
-    <!-- 아이콘 사용을 위한 Font Awesome (선택사항) -->
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="김도연 포트폴리오 | Game & Web Developer" />
+    <meta name="twitter:description" content="게임 & VR 콘텐츠 디자인 전공 | 인터랙티브 웹 게임 및 웹 서비스 개발자 김도연의 포트폴리오입니다." />
+    <meta name="twitter:image" content="https://kdy20716.github.io/asset/og-preview.jpg" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
     />
-    <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+    <link rel="icon" type="image/png" sizes="32x32" href="asset/favicon.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="asset/favicon.png" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="asset/logo.png" />
   </head>
   <body>
-    <!-- Scroll Progress Bar -->
-    <div id="scroll-progress"></div>
-    <!-- Navigation -->
-    <nav id="navbar">
-      <div class="nav-container">
-        <a href="#home" class="logo">PORTFOLIO</a>
-        <ul class="nav-links">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#portfolio">Portfolio</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#educations">Educations</a></li>
-          <li class="theme-switch">
-            <i class="fas fa-moon"></i>
-          </li>
-        </ul>
-        <div class="menu-toggle">
-          <i class="fas fa-bars"></i>
-        </div>
-      </div>
-    </nav>
-
-    <!-- Home Section -->
-    <header id="home">
-      <!-- 배경 영상 -->
+    <!-- Fixed background video -->
+    <div id="bg-video-container" aria-hidden="true">
       <video autoplay muted loop playsinline id="bg-video">
         <source src="asset/포트폴리오.mp4" type="video/mp4" />
       </video>
-      <div class="overlay"></div>
+      <div class="bg-dim"></div>
+      <div class="bg-vignette"></div>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div id="scroll-progress"></div>
 
-      <div class="hero-content">
-        <!-- 타이핑 효과가 들어갈 부분 -->
-        <h1>
-          I am a
-          <span
-            class="txt-type"
-            data-wait="3000"
-            data-words='["Developer", "Designer", "Creator"]'
-          ></span>
-        </h1>
-        <p class="sub-text">Welcome to my personal portfolio website.</p>
-        <a href="#about" class="btn-main">View More</a>
+    <!-- Navigation -->
+    <nav id="navbar">
+      <div class="nav-container">
+        <a href="#home" class="logo">
+          <img src="asset/logo.png" alt="KDY" class="logo-mark" />
+          <span class="logo-text">KDY<i>&copy;</i></span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#mallang-blast">Mallang Blast</a></li>
+          <li><a href="#pickpick">PickPick</a></li>
+          <li><a href="#web-games">Games</a></li>
+          <li><a href="#contest">Commissioned</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#educations">Education</a></li>
+        </ul>
+        <div class="menu-toggle" aria-label="menu"><i class="fas fa-bars"></i></div>
       </div>
-      <div class="scroll-down">
-        <i class="fas fa-chevron-down"></i>
-      </div>
-    </header>
+    </nav>
 
-    <!-- About Section -->
-    <section id="about" class="section-padding">
-      <div class="container">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-content">
-          <div class="about-img">
-            <!-- 프로필 이미지가 있다면 asset/profile.jpg 등으로 변경하세요 -->
-            <img
-              src="asset/profile.jpg"
-              alt="Profile Image"
-            />
+    <!-- Side scene dots -->
+    <ol class="scene-dots" aria-label="sections">
+      <li><a href="#home" data-label="Intro"></a></li>
+      <li><a href="#about" data-label="About"></a></li>
+      <li><a href="#mallang-blast" data-label="Mallang Blast"></a></li>
+      <li><a href="#pickpick" data-label="PickPick"></a></li>
+      <li><a href="#web-games" data-label="Web Games"></a></li>
+      <li><a href="#contest" data-label="Commissioned"></a></li>
+      <li><a href="#skills" data-label="Skills"></a></li>
+      <li><a href="#educations" data-label="Education"></a></li>
+    </ol>
+
+    <main>
+      <!-- [00] Intro -->
+      <header id="home" class="scene hero">
+        <div class="hero-meta">
+          <span class="mono">Portfolio &mdash; 2026</span>
+          <span class="mono">Seoul, KR</span>
+        </div>
+
+        <div class="hero-main">
+          <p class="eyebrow"><i class="dot"></i> Available for new projects</p>
+          <h1 class="hero-title">
+            <span class="line"><span>KIM</span></span>
+            <span class="line"><span>DOYEON<em>.</em></span></span>
+          </h1>
+          <p class="hero-role">
+            <span class="serif">Game &amp; Web</span> —
+            <span class="txt-type" data-wait="2200" data-words='["Developer","Creator","Problem Solver"]'></span>
+          </p>
+          <p class="hero-sub">
+            몰입감 있는 게임 로직과 감각적인 인터랙티브 웹을 만듭니다.<br />
+            Unity로 만든 모바일 게임은 <b>Google Play에 정식 출시</b>되었습니다.
+          </p>
+          <div class="hero-cta">
+            <a href="#mallang-blast" class="btn btn-primary">대표 프로젝트 보기 <i class="fas fa-arrow-down"></i></a>
+            <a href="#about" class="btn btn-ghost">About me</a>
           </div>
-          <div class="about-text">
-            <p>
-              안녕하세요! 끊임없이 성장하는 개발자입니다. 새로운 기술을 배우고
-              적용하는 것을 즐깁니다.
-            </p>
-            <div class="about-links">
-              <a href="https://github.com/kdy20716" target="_blank" title="GitHub"
-                ><i class="fab fa-github"></i
-              ></a>
-              <div class="email-container">
-                <a href="javascript:void(0)" id="email-btn" title="Email"
-                  ><i class="fas fa-envelope"></i
-                ></a>
-                <span id="email-popup" class="email-popup">kdy20716@gmail.com</span>
+        </div>
+
+        <div class="hero-foot">
+          <div class="scroll-hint"><i></i><span class="mono">Scroll</span></div>
+          <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+              <span>Unity</span><span>C#</span><span>WebGL</span><span>JavaScript</span><span>React</span><span>Firebase</span><span>Blender</span><span>Figma</span>
+              <span>Unity</span><span>C#</span><span>WebGL</span><span>JavaScript</span><span>React</span><span>Firebase</span><span>Blender</span><span>Figma</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- [01] About -->
+      <section id="about" class="scene">
+        <div class="wrap">
+          <div class="scene-head rv">
+            <span class="idx mono">(01)</span>
+            <h2 class="scene-title">About <span class="serif">me</span></h2>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-photo rv">
+              <img src="asset/profile.jpg" alt="김도연 프로필 사진" />
+              <span class="photo-tag mono">Kim Doyeon</span>
+            </div>
+
+            <div class="about-body rv">
+              <p class="lead">
+                끊임없이 도전하는 <span class="serif">개발자</span>,<br />
+                <strong>김도연</strong>입니다.
+              </p>
+              <p>
+                인덕대학교에서 게임&amp;VR콘텐츠 디자인을 전공하며 그래픽과 인터랙션의 본질을 배웠고,
+                생성형 AI 융합 웹개발 과정을 통해 사용자 중심의 서비스 로직과 구현 능력을 길렀습니다.
+              </p>
+              <p>
+                단순히 동작하는 코드를 넘어, 플레이어와 사용자에게 즐거움과 편리함을 주는
+                완성도 높은 결과물을 만드는 것을 가장 중요하게 생각합니다.
+              </p>
+
+              <dl class="facts">
+                <div><dt class="mono">Major</dt><dd>게임&amp;VR콘텐츠 디자인학과</dd></div>
+                <div><dt class="mono">Focus</dt><dd>모바일 게임 · 인터랙티브 웹</dd></div>
+                <div>
+                  <dt class="mono">GitHub</dt>
+                  <dd><a href="https://github.com/kdy20716" target="_blank" rel="noopener">github.com/kdy20716 <i class="fas fa-arrow-up-right-from-square"></i></a></dd>
+                </div>
+                <div>
+                  <dt class="mono">Contact</dt>
+                  <dd>
+                    <span id="email-btn" class="clickable-email">kdy20716@gmail.com</span>
+                    <span id="email-popup" class="email-popup">Copied!</span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- [02] Featured 01 : Mallang Blast -->
+      <section id="mallang-blast" class="scene">
+        <div class="wrap">
+          <div class="scene-head rv">
+            <span class="idx mono">(02)</span>
+            <h2 class="scene-title">Featured <span class="serif">project</span></h2>
+          </div>
+
+          <article class="feature">
+            <div class="feature-visual rv">
+              <div class="window">
+                <div class="window-bar"><i></i><i></i><i></i><span class="mono">play.google.com</span></div>
+                <img src="asset/mallang/google_play_banner.png" alt="말랑블라스트 구글 플레이 스토어 페이지" />
+              </div>
+              <div class="shots">
+                <img src="asset/mallang/mallang_title.png" alt="말랑블라스트 타이틀 화면" />
+                <img src="asset/mallang/mallang_gameplay.png" alt="말랑블라스트 인게임 화면" />
+              </div>
+            </div>
+
+            <div class="feature-info rv">
+              <div class="chips">
+                <span class="chip chip-accent"><i class="fab fa-google-play"></i> Live on Google Play</span>
+                <span class="chip">Android · WebGL</span>
+              </div>
+              <h3 class="feature-name">말랑블라스트<small>Mallang Blast</small></h3>
+              <p class="feature-desc">
+                귀여운 젤리 마스코트 블록을 8×8 보드에 드래그해 놓고, 가로·세로 줄을 채워 터뜨리는
+                캐주얼 블록 퍼즐 게임입니다. 구글 플레이 스토어에 정식 출시되었습니다.
+              </p>
+
+              <dl class="spec">
+                <div><dt class="mono">Engine</dt><dd>Unity 6 · C# · URP</dd></div>
+                <div><dt class="mono">Platform</dt><dd>Android (Google Play) · WebGL</dd></div>
+                <div><dt class="mono">Gameplay</dt><dd>드래그 앤 드롭 배치, 타임어택, SKIP / SPIN 아이템</dd></div>
+                <div><dt class="mono">Sound</dt><dd>로비·인게임 BGM, 효과음 시스템</dd></div>
+              </dl>
+
+              <div class="actions">
+                <a href="https://play.google.com/store/apps/details?id=com.MallangGames.MallangBlast" target="_blank" rel="noopener" class="btn btn-primary">
+                  <i class="fab fa-google-play"></i> Google Play에서 보기
+                </a>
+                <a href="https://kdy20716.github.io/mallang-blast/" target="_blank" rel="noopener" class="btn btn-ghost">
+                  웹에서 플레이 <i class="fas fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- [03] Featured 02 : PickPick -->
+      <section id="pickpick" class="scene">
+        <div class="wrap">
+          <div class="scene-head rv">
+            <span class="idx mono">(03)</span>
+            <h2 class="scene-title">Web <span class="serif">service</span></h2>
+          </div>
+
+          <article class="feature reverse">
+            <div class="feature-visual rv">
+              <div class="window">
+                <div class="window-bar"><i></i><i></i><i></i><span class="mono">pickpick</span></div>
+                <img src="asset/pickpick/pickpick_banner.png" alt="픽픽 메인 화면 - 결정하기 어려울 땐 픽픽!" />
+              </div>
+            </div>
+
+            <div class="feature-info rv">
+              <div class="chips">
+                <span class="chip chip-accent"><i class="fas fa-poll"></i> Web Service</span>
+                <span class="chip">기획 · 설계 · 개발</span>
+              </div>
+              <h3 class="feature-name">픽픽<small>PickPick</small></h3>
+              <p class="feature-desc">
+                사소한 일상에서 결정을 내리기 힘들 때, 사람들의 선택을 빠르게 확인할 수 있는 웹 서비스입니다.
+                두 가지 선택지를 가볍게 비교하고 투표 한 번으로 오늘의 선택을 완성합니다.
+              </p>
+
+              <dl class="spec">
+                <div><dt class="mono">Vote</dt><dd>1 vs 1 이미지 투표</dd></div>
+                <div><dt class="mono">Create</dt><dd>누구나 투표 주제 직접 생성</dd></div>
+                <div><dt class="mono">Ranking</dt><dd>인기 투표 랭킹 및 상세 결과 보기</dd></div>
+                <div><dt class="mono">Docs</dt><dd>서비스 기획·화면 설계 PDF 문서화</dd></div>
+              </dl>
+
+              <div class="actions">
+                <a href="asset/pickpick/픽픽.pdf" target="_blank" rel="noopener" class="btn btn-primary">
+                  <i class="fas fa-file-pdf"></i> 기획서 · 상세 소개서 (PDF)
+                </a>
+                <a href="https://pickpick.dev/" target="_blank" rel="noopener" class="btn btn-ghost">
+                  서비스 바로가기 <i class="fas fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- [04] Web games -->
+      <section id="web-games" class="scene">
+        <div class="wrap">
+          <div class="scene-head rv">
+            <span class="idx mono">(04)</span>
+            <h2 class="scene-title">Web <span class="serif">games</span></h2>
+            <p class="scene-sub">HTML5 Canvas와 JavaScript로 만든 웹 게임 모음. 카드를 눌러 설명을 보거나 바로 플레이해 보세요.</p>
+          </div>
+
+          <div class="games-grid">
+            <div class="game-card rv" data-title="Web Game Arcade (게임 모음집)" data-desc="모든 웹 게임을 한곳에 모아둔 아케이드 스타일의 포털 페이지입니다. 게임 카드를 눌러 다양한 프로젝트를 바로 즐겨보세요." data-url="game/game-list.html">
+              <div class="game-thumb arcade-thumb">
+                <i class="fas fa-gamepad"></i>
+                <b>GAME ARCADE</b>
+              </div>
+              <div class="game-meta">
+                <span class="num mono">00</span>
+                <h3>Game Arcade</h3>
+                <p>전체 웹 게임 모음 포털</p>
+              </div>
+              <div class="game-btns">
+                <span class="mini view-desc">Info</span>
+                <span class="mini play-now">Play <i class="fas fa-arrow-up-right-from-square"></i></span>
+              </div>
+            </div>
+
+            <div class="game-card rv" data-title="Suika Game (수박게임)" data-desc="2월 11일부터 12일까지 작업한 수박게임 프로젝트입니다. 같은 과일끼리 부딪히면 합쳐져 더 큰 과일이 되는 물리 기반 퍼즐 게임입니다." data-url="game/suika/suika.html">
+              <div class="game-thumb"><img src="asset/suika.png" alt="Suika Game" /></div>
+              <div class="game-meta">
+                <span class="num mono">01</span>
+                <h3>Suika Game</h3>
+                <p>물리 기반 과일 합성 퍼즐</p>
+              </div>
+              <div class="game-btns">
+                <span class="mini view-desc">Info</span>
+                <span class="mini play-now">Play <i class="fas fa-arrow-up-right-from-square"></i></span>
+              </div>
+            </div>
+
+            <div class="game-card rv" data-title="Liar's Roulette (라이어스 룰렛)" data-desc="2월 19일부터 2월 23일까지 작업한 라이어스 룰렛 게임입니다. 전략과 운이 필요한 심리 게임 프로젝트입니다." data-url="game/liars-roulette/liars-roulette.html">
+              <div class="game-thumb"><img src="asset/liars_roulette.png" alt="Liar's Roulette" /></div>
+              <div class="game-meta">
+                <span class="num mono">02</span>
+                <h3>Liar's Roulette</h3>
+                <p>전략·운 기반 심리 게임</p>
+              </div>
+              <div class="game-btns">
+                <span class="mini view-desc">Info</span>
+                <span class="mini play-now">Play <i class="fas fa-arrow-up-right-from-square"></i></span>
+              </div>
+            </div>
+
+            <div class="game-card rv" data-title="Pocketball (포켓볼)" data-desc="2월 24일에 물리 엔진을 활용해 작업한 포켓볼 게임입니다. 정교한 샷으로 공을 넣어보세요!" data-url="game/pocket-ball/pocket-ball.html">
+              <div class="game-thumb"><img src="asset/pocketball.jpg" alt="Pocketball" /></div>
+              <div class="game-meta">
+                <span class="num mono">03</span>
+                <h3>Pocketball</h3>
+                <p>물리 충돌 기반 포켓볼</p>
+              </div>
+              <div class="game-btns">
+                <span class="mini view-desc">Info</span>
+                <span class="mini play-now">Play <i class="fas fa-arrow-up-right-from-square"></i></span>
+              </div>
+            </div>
+
+            <div class="game-card rv" data-title="Tetris (테트리스)" data-desc="아이템전과 2P 멀티플레이를 지원하는 웹 기반 테트리스 게임입니다. 블록을 맞춰 줄을 없애보세요!" data-url="game/tetris/tetris.html">
+              <div class="game-thumb"><img src="asset/tetris.png" alt="Tetris" onerror="this.style.display='none'" /></div>
+              <div class="game-meta">
+                <span class="num mono">04</span>
+                <h3>Tetris</h3>
+                <p>아이템전 · 2P 테트리스</p>
+              </div>
+              <div class="game-btns">
+                <span class="mini view-desc">Info</span>
+                <span class="mini play-now">Play <i class="fas fa-arrow-up-right-from-square"></i></span>
+              </div>
+            </div>
+
+            <div class="game-card rv" data-title="Yacht Dice (야추 다이스)" data-desc="주사위를 굴려 족보를 완성하는 전략 보드 게임입니다." data-url="game/yacht-dice/yacht.html">
+              <div class="game-thumb"><img src="asset/yacht_dice.png" alt="Yacht Dice" onerror="this.style.display='none'" /></div>
+              <div class="game-meta">
+                <span class="num mono">05</span>
+                <h3>Yacht Dice</h3>
+                <p>주사위 족보 전략 게임</p>
+              </div>
+              <div class="game-btns">
+                <span class="mini view-desc">Info</span>
+                <span class="mini play-now">Play <i class="fas fa-arrow-up-right-from-square"></i></span>
+              </div>
+            </div>
+
+            <div class="game-card rv" data-title="Snowfall (스노우폴)" data-desc="설원을 질주하는 3D 스키 액션 게임입니다. 눈 덮인 코스를 달리며 장애물을 피해보세요." data-url="https://kdy20716-droid.github.io/ski-3d-game/">
+              <div class="game-thumb"><img src="asset/SNOWFALL.png" alt="Snowfall" /></div>
+              <div class="game-meta">
+                <span class="num mono">06</span>
+                <h3>Snowfall</h3>
+                <p>3D 스키 액션 게임</p>
+              </div>
+              <div class="game-btns">
+                <span class="mini view-desc">Info</span>
+                <span class="mini play-now">Play <i class="fas fa-arrow-up-right-from-square"></i></span>
+              </div>
+            </div>
+
+            <div class="game-card rv" data-title="CatFishing (캣피슁)" data-desc="물고기를 낚고 상점에서 대화하며 바다를 탐험하는 힐링 낚시 게임입니다." data-url="https://kdy20716-droid.github.io/CatFishing/">
+              <div class="game-thumb"><img src="asset/catfishing.png" alt="CatFishing" /></div>
+              <div class="game-meta">
+                <span class="num mono">07</span>
+                <h3>CatFishing</h3>
+                <p>힐링 낚시 · 상점 게임</p>
+              </div>
+              <div class="game-btns">
+                <span class="mini view-desc">Info</span>
+                <span class="mini play-now">Play <i class="fas fa-arrow-up-right-from-square"></i></span>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="section-padding bg-light">
-      <div class="container">
-        <h2 class="section-title">Portfolio</h2>
-        <div class="portfolio-grid">
+      <!-- [05] Commissioned work -->
+      <section id="contest" class="scene">
+        <div class="wrap">
+          <div class="scene-head rv">
+            <span class="idx mono">(05)</span>
+            <h2 class="scene-title">Commissioned <span class="serif">work</span></h2>
+            <p class="scene-sub">학교(학과)로부터 의뢰를 받아 제작한 페이지입니다.</p>
+          </div>
 
-          <!-- Project Item 2 -->
-          <div
-            class="portfolio-item"
-            data-title="Suika Game"
-            data-desc="2월 11일부터 12일까지 작업한 수박게임 프로젝트입니다. 과일을 합쳐 더 큰 과일을 만드는 미니 게임입니다."
-            data-url="game/suika/suika.html"
-          >
-            <div class="portfolio-img" style="overflow: hidden">
-              <!-- [이미지 넣는 곳 2] 아래 src="파일경로" 부분을 수정하세요 -->
-              <img src="asset/suika.png" alt="Suika Game" />
-            </div>
-            <div class="portfolio-info">
-              <h3>Suika Game</h3>
-            </div>
-          </div>
-          <!-- Project Item 3 -->
-          <div
-            class="portfolio-item"
-            data-title="Liar's Roulette"
-            data-desc="2월 19일부터 2월 23일까지 작업한 라이어스 룰렛 게임입니다. 전략과 운이 필요한 심리 게임 프로젝트입니다."
-            data-url="game/liars-roulette/liars-roulette.html"
-          >
-            <div class="portfolio-img" style="overflow: hidden">
-              <!-- [이미지 넣는 곳 3] 아래 src="파일경로" 부분을 수정하세요 -->
-              <img src="asset/liars_roulette.png" alt="Liar's Roulette" />
-            </div>
-            <div class="portfolio-info">
-              <h3>Liar's Roulette</h3>
-            </div>
-          </div>
-          <!-- Project Item 4 -->
-          <div
-            class="portfolio-item"
-            data-title="Pocketball"
-            data-desc="2월 24일부터 2월 24일까지 물리 엔진을 활용해 작업한 포켓볼 게임입니다. 정교한 샷으로 공을 넣어보세요!"
-            data-url="game/pocket-ball/pocket-ball.html"
-          >
-            <div class="portfolio-img" style="overflow: hidden">
-              <!-- [이미지 넣는 곳 4] 아래 src="파일경로" 부분을 수정하세요 -->
-              <img src="asset/pocketball.jpg" alt="Pocketball" />
-            </div>
-            <div class="portfolio-info">
-              <h3>Pocketball</h3>
-            </div>
-          </div>
-          
-          <!-- Project Item 7 -->
-          <div
-            class="portfolio-item"
-            data-title="Tetris"
-            data-desc="아이템전과 2P 멀티플레이를 지원하는 웹 기반 테트리스 게임입니다. 블록을 맞춰 줄을 없애보세요!"
-            data-url="game/tetris/tetris.html"
-          >
-            <div class="portfolio-img" style="overflow: hidden">
-              <!-- [이미지 넣는 곳 7] 아래 src="파일경로" 부분을 실제 이미지 경로로 수정하세요 -->
-              <img
-                src="asset/tetris.png"
-                alt="Tetris"
-                onerror="this.style.display='none'"
-              />
-            </div>
-            <div class="portfolio-info">
-              <h3>Tetris</h3>
-            </div>
-          </div>
-          <!-- Project Item 8 -->
-          <div
-            class="portfolio-item"
-            data-title="Yacht Dice"
-            data-desc="주사위를 굴려 족보를 완성하는 전략 보드 게임입니다."
-            data-url="game/yacht-dice/yacht.html"
-          >
-            <div class="portfolio-img" style="overflow: hidden">
-              <!-- [이미지 넣는 곳 8] 아래 src="파일경로" 부분을 실제 이미지 경로로 수정하세요 -->
-              <img
-                src="asset/yacht_dice.png"
-                alt="Yacht Dice"
-                onerror="this.style.display='none'"
-              />
-            </div>
-            <div class="portfolio-info">
-              <h3>Yacht Dice</h3>
-            </div>
-          </div>
-          <!-- Project Item 9: VALORANT Tournament Page -->
-          <div
-            class="portfolio-item"
-            data-title="VALORANT Tournament Page"
-            data-desc="대학 게임/VR 콘텐츠 디자인 전공생들을 위한 발로란트 대회 메인 페이지입니다. 다크 모드 기반의 네온 디자인과 반응형 대진표가 특징입니다."
-            data-url="contest/contest.html"
-          >
-            <div class="portfolio-img" style="background-color: #0F1923; display: flex; align-items: center; justify-content: center; min-height: 200px;">
-              <span style="color: #FF4655; font-weight: bold; font-size: 1.5rem; text-align: center;">VALORANT<br>Tournament</span>
-            </div>
-            <div class="portfolio-info">
-              <h3>VALORANT Tournament Page</h3>
-            </div>
-          </div>
-          <!-- Project Item 10: VALORANT Auction Dashboard -->
-          <div
-            class="portfolio-item"
-            data-title="VALORANT Auction Dashboard"
-            data-desc="발로란트 자낳대 스타일의 실시간 경매 대시보드입니다. 방장/경매자 역할 분리, 드래그 앤 드롭 선수 배치, 실시간 입찰 로그 기능을 제공합니다."
-            data-url="contest/auction.html"
-          >
-            <div class="portfolio-img" style="background-color: #0F1923; display: flex; align-items: center; justify-content: center; min-height: 200px;">
-              <span style="color: #00F5FF; font-weight: bold; font-size: 1.5rem; text-align: center;">VALORANT<br>Auction</span>
-            </div>
-            <div class="portfolio-info">
-              <h3>VALORANT Auction Dashboard</h3>
-            </div>
-          </div>
-          <!-- Project Item: Snowfall -->
-          <div
-            class="portfolio-item"
-            data-title="Snowfall"
-            data-desc="웹 3D 기술을 활용하여 제작한 3D 스키 게임 'Snowfall'입니다. 하얀 설원을 질주하며 짜릿한 속도감을 즐겨보세요!"
-            data-url="https://kdy20716.github.io/ski-3d-game/"
-          >
-            <div class="portfolio-img" style="overflow: hidden">
-              <img src="asset/SNOWFALL.png" alt="Snowfall" />
-            </div>
-            <div class="portfolio-info">
-              <h3>Snowfall</h3>
-            </div>
-          </div>
-          <!-- Project Item: CatFishing -->
-          <div
-            class="portfolio-item"
-            data-title="CatFishing"
-            data-desc="웹 기술을 활용하여 제작한 힐링 낚시 게임 'CatFishing'입니다. 물고기를 낚고 상점에서 대화하며 바다를 탐험해보세요!"
-            data-url="https://kdy20716.github.io/CatFishing/"
-          >
-            <div class="portfolio-img" style="overflow: hidden">
-              <img src="asset/catfishing.png" alt="CatFishing" />
-            </div>
-            <div class="portfolio-info">
-              <h3>CatFishing</h3>
-            </div>
+          <div class="contest-grid">
+            <a class="contest-card rv" href="contest/contest.html" target="_blank" rel="noopener">
+              <div class="contest-img"><img src="asset/valorant_banner.png" alt="VALORANT 대회 메인 페이지" /></div>
+              <div class="contest-body">
+                <span class="chip">학교 의뢰 제작</span>
+                <h3>VALORANT Tournament Page</h3>
+                <p>게임·VR 콘텐츠 디자인 전공 발로란트 대회의 메인 페이지입니다.</p>
+                <span class="link-arrow">페이지 보기 <i class="fas fa-arrow-up-right-from-square"></i></span>
+              </div>
+            </a>
+
+            <a class="contest-card rv" href="contest/auction.html" target="_blank" rel="noopener">
+              <div class="contest-img auction-img">
+                <i class="fas fa-gavel"></i>
+                <b>AUCTION</b>
+              </div>
+              <div class="contest-body">
+                <span class="chip">학교 의뢰 제작</span>
+                <h3>VALORANT Auction Dashboard</h3>
+                <p>대회 팀 구성을 위한 실시간 선수 경매 대시보드입니다.</p>
+                <span class="link-arrow">페이지 보기 <i class="fas fa-arrow-up-right-from-square"></i></span>
+              </div>
+            </a>
           </div>
         </div>
+      </section>
 
-        <div class="portfolio-categories-container" style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 50px;">
-          <!-- Web Category -->
-          <div class="portfolio-category" style="margin-top: 0; min-width: 300px; max-width: 360px; width: 100%;">
-            <h3 class="portfolio-category-title">Web</h3>
-            <div class="web-grid" style="display: flex; justify-content: center;">
-              <div
-                class="portfolio-item"
-                data-title="PickPick"
-                data-desc="실시간 양자택일 밸런스 게임 플랫폼 PickPick.dev 프로젝트입니다. 클릭하면 해당 사이트로 이동합니다."
-                data-url="https://pickpick.dev/"
-                style="width: 100%; max-width: 360px;"
-              >
-                <div class="portfolio-img" style="overflow: hidden">
-                  <img src="asset/pickpick.png" alt="PickPick" />
-                </div>
-                <div class="portfolio-info">
-                  <h3>PickPick</h3>
-                </div>
-              </div>
-            </div>
+      <!-- [06] Skills -->
+      <section id="skills" class="scene">
+        <div class="wrap">
+          <div class="scene-head rv">
+            <span class="idx mono">(06)</span>
+            <h2 class="scene-title">Skills &amp; <span class="serif">tools</span></h2>
           </div>
 
-          <!-- Unity Category -->
-          <div class="portfolio-category" style="margin-top: 0; min-width: 300px; max-width: 360px; width: 100%;">
-            <h3 class="portfolio-category-title">Unity</h3>
-            <div class="web-grid" style="display: flex; justify-content: center;">
-              <div
-                class="portfolio-item"
-                data-title="Mallang Blast"
-                data-desc="Unity 2022 LTS와 C#으로 개발한 모바일 캐주얼 블록 퍼즐 게임 '말랑 블라스트'입니다. 클릭하면 WebGL 게임을 즉시 플레이할 수 있습니다."
-                data-url="https://kdy20716.github.io/mallang-blast/"
-                style="width: 100%; max-width: 360px;"
-              >
-                <div class="portfolio-img" style="overflow: hidden">
-                  <img src="asset/mallang/mallang_wide.jpg" alt="Mallang Blast" />
-                </div>
-                <div class="portfolio-info">
-                  <h3>Mallang Blast</h3>
-                </div>
+          <div class="skills-grid">
+            <div class="skill-block rv">
+              <h3><i class="fas fa-code"></i> Web</h3>
+              <div class="skill-tags">
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" class="skill-icon" alt="" />HTML</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" class="skill-icon" alt="" />CSS</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg" class="skill-icon" alt="" />SCSS</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" class="skill-icon" alt="" />JavaScript</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" class="skill-icon" alt="" />React</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" class="skill-icon" alt="" />Firebase</span>
+              </div>
+            </div>
+
+            <div class="skill-block rv">
+              <h3><i class="fas fa-cube"></i> 3D &amp; Game Engine</h3>
+              <div class="skill-tags">
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg" class="skill-icon invert" alt="" />Unity</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unrealengine/unrealengine-original.svg" class="skill-icon invert" alt="" />Unreal Engine</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maya/maya-original.svg" class="skill-icon" alt="" />Maya</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/blender/blender-original.svg" class="skill-icon" alt="" />Blender</span>
+                <span class="skill-tag"><img src="asset/zbrush.png" class="skill-icon" alt="" />ZBrush</span>
+                <span class="skill-tag"><img src="asset/substancepainter.png" class="skill-icon" alt="" />Substance Painter</span>
+              </div>
+            </div>
+
+            <div class="skill-block rv">
+              <h3><i class="fas fa-palette"></i> Design</h3>
+              <div class="skill-tags">
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg" class="skill-icon" alt="" />Photoshop</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/illustrator/illustrator-plain.svg" class="skill-icon" alt="" />Illustrator</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" class="skill-icon" alt="" />Figma</span>
+              </div>
+            </div>
+
+            <div class="skill-block rv">
+              <h3><i class="fas fa-film"></i> Video</h3>
+              <div class="skill-tags">
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/aftereffects/aftereffects-original.svg" class="skill-icon" alt="" />After Effects</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/premierepro/premierepro-original.svg" class="skill-icon" alt="" />Premiere Pro</span>
+              </div>
+            </div>
+
+            <div class="skill-block rv">
+              <h3><i class="fas fa-wand-magic-sparkles"></i> AI</h3>
+              <div class="skill-tags">
+                <span class="skill-tag"><img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" class="skill-icon invert" alt="" />Codex</span>
+                <span class="skill-tag"><i class="fas fa-asterisk skill-icon fa-glyph" style="color:#d97757"></i>Claude</span>
+                <span class="skill-tag"><i class="fas fa-robot skill-icon fa-glyph" style="color:#6ea8ff"></i>Antigravity</span>
+                <span class="skill-tag"><i class="fas fa-flask skill-icon fa-glyph" style="color:#ff7a6e"></i>Google Labs</span>
+                <span class="skill-tag"><img src="asset/midjourney.png" class="skill-icon" alt="" />Midjourney</span>
+                <span class="skill-tag"><i class="fas fa-cube skill-icon fa-glyph" style="color:#c084fc"></i>Mesh AI</span>
+              </div>
+            </div>
+
+            <div class="skill-block rv">
+              <h3><i class="fas fa-screwdriver-wrench"></i> Tools</h3>
+              <div class="skill-tags">
+                <span class="skill-tag"><img src="asset/github.jpg" class="skill-icon" alt="" />Git / GitHub</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/slack/slack-original.svg" class="skill-icon" alt="" />Slack</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" class="skill-icon" alt="" />VS Code</span>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="section-padding">
-      <div class="container">
-        <h2 class="section-title">Skills</h2>
-        <div class="skills-grid">
-          <!-- Web Development -->
-          <div class="skills-category">
-            <h3>Web Development</h3>
-            <div class="skill-tags">
-              <span
-                class="skill-tag html"
-                ><img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
-                  class="skill-icon"
-                  alt="HTML"
-                />
-                HTML</span
-              >
-              <span
-                class="skill-tag css"
-                ><img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
-                  class="skill-icon"
-                  alt="CSS"
-                />
-                CSS</span
-              >
-              <span
-                class="skill-tag scss"
-                ><img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg"
-                  class="skill-icon"
-                  alt="SCSS"
-                />
-                SCSS</span
-              >
-              <span
-                class="skill-tag js"
-                ><img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
-                  class="skill-icon"
-                  alt="JS"
-                />
-                JavaScript</span
-              >
-              <span
-                class="skill-tag react"
-                ><img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
-                  class="skill-icon"
-                  alt="React"
-                />
-                React</span
-              >
-              <span
-                class="skill-tag firebase"
-                ><img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg"
-                  class="skill-icon"
-                  alt="Firebase"
-                />
-                Firebase</span
-              >
-            </div>
+      <!-- [07] Education -->
+      <section id="educations" class="scene">
+        <div class="wrap">
+          <div class="scene-head rv">
+            <span class="idx mono">(07)</span>
+            <h2 class="scene-title">Education <span class="serif">&amp; path</span></h2>
           </div>
-          <!-- 3D & Game Engine (Moved Up) -->
-          <div class="skills-category">
-            <h3>3D & Game Engine</h3>
-            <div class="skill-tags">
-              <span
-                class="skill-tag unity"
-                ><img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg"
-                  class="skill-icon"
-                  alt="Unity"
-                />
-                Unity</span
-              >
-              <span
-                class="skill-tag unreal"
-                ><img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unrealengine/unrealengine-original.svg"
-                  class="skill-icon"
-                  alt="Unreal"
-                />
-                Unreal Engine</span
-              >
-              <span
-                class="skill-tag maya"
-                ><img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maya/maya-original.svg"
-                  class="skill-icon"
-                  alt="Maya"
-                />
-                Maya</span
-              >
-              <span
-                class="skill-tag blender"
-                ><img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/blender/blender-original.svg"
-                  class="skill-icon"
-                  alt="Blender"
-                />
-                Blender</span
-              >
-              <span
-                class="skill-tag zbrush"
-                ><img src="asset/zbrush.png" class="skill-icon" alt="ZBrush" />
-                ZBrush</span
-              >
-              <span
-                class="skill-tag substance"
-                ><img
-                  src="asset/substancepainter.png"
-                  class="skill-icon"
-                  alt="Substance"
-                />
-                Substance Painter</span
-              >
+
+          <div class="edu-list">
+            <div class="edu-row rv">
+              <span class="edu-date mono">2025.12.29 — 2026.08.21</span>
+              <div>
+                <h3>생성형 AI 융합 웹개발 &amp; 기획자 양성과정 수료</h3>
+                <p>더조은컴퓨터아카데미 종로</p>
+              </div>
+            </div>
+            <div class="edu-row rv">
+              <span class="edu-date mono">2022.03 — 2027.02</span>
+              <div>
+                <h3>인덕대학교 졸업</h3>
+                <p>게임&amp;VR콘텐츠 디자인학과</p>
+              </div>
+            </div>
+            <div class="edu-row sub rv">
+              <span class="edu-date mono">2022.08 — 2024.02</span>
+              <div>
+                <h3>육군 제8기동사단 전역</h3>
+                <p>제50포병대대</p>
+              </div>
+            </div>
+            <div class="edu-row rv">
+              <span class="edu-date mono">2018.03 — 2021.01</span>
+              <div>
+                <h3>경성고등학교 졸업</h3>
+                <p>일반계 남자고등학교</p>
+              </div>
             </div>
           </div>
         </div>
+      </section>
 
-          <!-- Hidden Categories Wrapper -->
-          <div
-            id="extra-skills"
-          >
-            <div class="skills-grid">
-              <!-- Design -->
-              <div class="skills-category">
-            <h3>Design</h3>
-            <div class="skill-tags">
-              <span
-                class="skill-tag ps"
-                ><img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg"
-                  class="skill-icon"
-                  alt="PS"
-                />
-                Photoshop</span
-              >
-              <span
-                class="skill-tag ai"
-                ><img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/illustrator/illustrator-plain.svg"
-                  class="skill-icon"
-                  alt="AI"
-                />
-                Illustrator</span
-              >
-              <span
-                class="skill-tag figma"
-                ><img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg"
-                  class="skill-icon"
-                  alt="Figma"
-                />
-                Figma</span
-              >
-            </div>
+      <!-- Outro -->
+      <footer id="contact" class="scene outro">
+        <div class="wrap">
+          <p class="mono eyebrow">Let's build something together</p>
+          <a href="mailto:kdy20716@gmail.com" class="outro-mail">kdy20716<span class="serif">@gmail.com</span></a>
+          <div class="outro-links">
+            <a href="https://github.com/kdy20716" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+            <a href="https://play.google.com/store/apps/details?id=com.MallangGames.MallangBlast" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> Mallang Blast</a>
           </div>
-              <!-- Video -->
-              <div class="skills-category">
-            <h3>Video</h3>
-            <div class="skill-tags">
-              <span
-                class="skill-tag ae"
-                ><img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/aftereffects/aftereffects-original.svg"
-                  class="skill-icon"
-                  alt="AE"
-                />
-                After Effects</span
-              >
-              <span
-                class="skill-tag pr"
-                ><img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/premierepro/premierepro-original.svg"
-                  class="skill-icon"
-                  alt="PR"
-                />
-                Premiere Pro</span
-              >
-              <span
-                class="skill-tag capcut"
-                ><img
-                  src="./asset/capcut.png"
-                  class="skill-icon"
-                  alt="CapCut"
-                />
-                CapCut</span
-              >
-            </div>
-          </div>
-              <!-- AI Tools -->
-              <div class="skills-category">
-            <h3>AI</h3>
-            <div class="skill-tags">
-              <span
-                class="skill-tag chatgpt"
-                ><img
-                  src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg"
-                  class="skill-icon"
-                  alt="ChatGPT"
-                />
-                ChatGPT</span
-              >
-              <span
-                class="skill-tag gemini"
-                ><img
-                  src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg"
-                  class="skill-icon"
-                  alt="Gemini"
-                />
-                Gemini</span
-              >
-              <span
-                class="skill-tag grok"
-                ><img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMUOVJh5IOR4QuU9k2Wg3WXpreItqrml-dYg&s"
-                  class="skill-icon"
-                  alt="Grok"
-                />
-                Grok AI</span
-              >
-              <span
-                class="skill-tag midjourney"
-                ><img
-                  src="asset/midjourney.png"
-                  class="skill-icon"
-                  alt="Midjourney"
-                />
-                Midjourney</span
-              >
-              <span
-                class="skill-tag suno"
-                ><img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzYPQa-cq6w8Eo3Nd0kagXD2Ibx3SemGGePA&s"
-                  class="skill-icon"
-                  alt="Suno"
-                />
-                Suno AI</span
-              >
-            </div>
-          </div>
-              <!-- Tools -->
-              <div class="skills-category">
-            <h3>Tools</h3>
-            <div class="skill-tags">
-              <span
-                class="skill-tag git"
-                ><img src="./asset/github.jpg" class="skill-icon" alt="Git" />
-                Git</span
-              >
-              <span
-                class="skill-tag slack"
-                ><img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/slack/slack-original.svg"
-                  class="skill-icon"
-                  alt="Slack"
-                />
-                Slack</span
-              >
-              <span
-                class="skill-tag vscode"
-                ><img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"
-                  class="skill-icon"
-                  alt="VS Code"
-                />
-                VS Code</span
-              >
-              <span
-                class="skill-tag notion"
-                ><img
-                  src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Notion-logo.svg"
-                  class="skill-icon"
-                  alt="Notion"
-                />
-                Notion</span
-              >
-            </div>
-          </div>
+          <p class="copyright mono">&copy; 2026 Kim Doyeon. All rights reserved.</p>
         </div>
-      </div>
-        <!-- Toggle Button (Moved inside container) -->
-        <div class="skills-toggle-container">
-          <span id="skills-toggle" class="skills-toggle-btn">
-            View More Skills <i class="fas fa-chevron-down"></i>
-          </span>
-        </div>
-    </section>
+      </footer>
+    </main>
 
-    <!-- Educations Section -->
-    <section id="educations" class="section-padding bg-light">
-      <div class="container">
-        <h2 class="section-title">Educations</h2>
-        <div class="timeline">
-          <div class="timeline-item">
-            <span class="date">2025.12.29 - 2026.08.21</span>
-            <h3>생성형 AI 융합 웹개발 & 기획자 양성과정 수료</h3>
-            <p>더조은컴퓨터아카데미 종로</p>
-          </div>
-          <div class="timeline-item">
-            <span class="date">2022.03 - 2027.02</span>
-            <h3>인덕대학교 졸업</h3>
-            <p>게임&VR콘텐츠 디자인학과</p>
-            <div class="timeline-item nested military">
-              <span class="date">2022.08 - 2024.02</span>
-              <h3>육군 제8기동사단 전역</h3>
-              <p>제50포병대대</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <span class="date">2018.03 - 2021.01</span>
-            <h3>경성고등학교 졸업</h3>
-            <p>일반계 남자고등학교</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <p>&copy; 2026 My Portfolio. All Rights Reserved.</p>
-    </footer>
-
-    <!-- Modal Structure -->
+    <!-- Game detail modal -->
     <div id="portfolio-modal" class="modal">
-      <span class="close-modal">&times;</span>
-      <div class="modal-nav prev-btn"><i class="fas fa-chevron-left"></i></div>
-      <div class="modal-nav next-btn"><i class="fas fa-chevron-right"></i></div>
-      <div class="modal-content">
-        <img src="" alt="" class="modal-img" />
-        <h3 class="modal-title"></h3>
-        <p class="modal-text"></p>
-        <a
-          href="#"
-          target="_blank"
-          class="modal-link btn-main"
-          style="display: none; margin-top: 15px"
-          >View project</a
-        >
+      <div class="modal-backdrop"></div>
+      <div class="modal-box">
+        <span class="close-modal" aria-label="close">&times;</span>
+        <div class="modal-nav prev-btn"><i class="fas fa-chevron-left"></i></div>
+        <div class="modal-nav next-btn"><i class="fas fa-chevron-right"></i></div>
+        <div class="modal-content">
+          <div class="modal-img-container"><img src="" alt="" class="modal-img" /></div>
+          <div class="modal-text-container">
+            <h3 class="modal-title"></h3>
+            <p class="modal-text"></p>
+            <a href="#" target="_blank" rel="noopener" class="modal-link btn btn-primary">플레이하기 <i class="fas fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
       </div>
     </div>
-
-
   </body>
 </html>

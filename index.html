@@ -3,24 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>김도연 포트폴리오 | Game & Web Developer</title>
+    <title>김도연 포트폴리오 | Game &amp; Web Developer</title>
 
     <!-- Open Graph / Social Media Preview -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="김도연 포트폴리오 | Game & Web Developer" />
-    <meta property="og:description" content="게임 & VR 콘텐츠 디자인 전공 | 인터랙티브 웹 게임 및 웹 서비스 개발자 김도연의 포트폴리오입니다." />
+    <meta property="og:title" content="김도연 포트폴리오 | Game &amp; Web Developer" />
+    <meta
+      property="og:description"
+      content="Unity · Unreal Engine 5 · Roblox · 인터랙티브 웹까지 플랫폼을 넘나들며 게임을 기획·개발하는 김도연의 포트폴리오입니다."
+    />
     <meta property="og:image" content="https://kdy20716.github.io/asset/og-preview.jpg" />
     <meta property="og:image:secure_url" content="https://kdy20716.github.io/asset/og-preview.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="900" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="김도연 포트폴리오 메인 화면 미리보기" />
     <meta property="og:url" content="https://kdy20716.github.io/" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="김도연 포트폴리오 | Game & Web Developer" />
-    <meta name="twitter:description" content="게임 & VR 콘텐츠 디자인 전공 | 인터랙티브 웹 게임 및 웹 서비스 개발자 김도연의 포트폴리오입니다." />
+    <meta name="twitter:title" content="김도연 포트폴리오 | Game &amp; Web Developer" />
+    <meta
+      name="twitter:description"
+      content="Unity · Unreal Engine 5 · Roblox · 인터랙티브 웹 게임 개발자 김도연의 포트폴리오입니다."
+    />
     <meta name="twitter:image" content="https://kdy20716.github.io/asset/og-preview.jpg" />
 
     <!-- Fonts -->
@@ -36,7 +42,7 @@
     />
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
 
     <link rel="stylesheet" href="style.css" />
@@ -47,11 +53,12 @@
     <link rel="apple-touch-icon" href="asset/logo.png" />
   </head>
   <body>
-    <!-- Fixed background video -->
+    <!-- Fixed background video playlist (sequential crossfade) -->
     <div id="bg-video-container" aria-hidden="true">
-      <video autoplay muted loop playsinline id="bg-video">
-        <source src="asset/포트폴리오.mp4" type="video/mp4" />
+      <video autoplay muted playsinline preload="auto" id="bg-video-a" class="bg-video active">
+        <source src="asset/bg-videos/01_mallang.mp4" type="video/mp4" />
       </video>
+      <video muted playsinline preload="none" id="bg-video-b" class="bg-video"></video>
       <div class="bg-dim"></div>
       <div class="bg-vignette"></div>
     </div>
@@ -62,20 +69,25 @@
     <!-- Navigation -->
     <nav id="navbar">
       <div class="nav-container">
-        <a href="#home" class="logo">
-          <img src="asset/logo.png" alt="KDY" class="logo-mark" />
-          <span class="logo-text">KDY<i>&copy;</i></span>
+        <a href="#home" class="logo" aria-label="김도연 포트폴리오 홈">
+          <img src="asset/logo.png" alt="김도연 포트폴리오 로고" class="logo-mark" />
         </a>
         <ul class="nav-links">
           <li><a href="#about">About</a></li>
-          <li><a href="#mallang-blast">Mallang Blast</a></li>
-          <li><a href="#pickpick">PickPick</a></li>
-          <li><a href="#web-games">Games</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#web-games">Arcade</a></li>
           <li><a href="#contest">Commissioned</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#educations">Education</a></li>
         </ul>
-        <div class="menu-toggle" aria-label="menu"><i class="fas fa-bars"></i></div>
+        <div class="nav-right">
+          <button type="button" class="cmd-trigger" id="cmd-trigger" aria-label="빠른 탐색 열기 (Ctrl+K)">
+            <i class="fas fa-terminal"></i>
+            <span class="cmd-label">Jump</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <div class="menu-toggle" aria-label="menu"><i class="fas fa-bars"></i></div>
+        </div>
       </div>
     </nav>
 
@@ -83,9 +95,8 @@
     <ol class="scene-dots" aria-label="sections">
       <li><a href="#home" data-label="Intro"></a></li>
       <li><a href="#about" data-label="About"></a></li>
-      <li><a href="#mallang-blast" data-label="Mallang Blast"></a></li>
-      <li><a href="#pickpick" data-label="PickPick"></a></li>
-      <li><a href="#web-games" data-label="Web Games"></a></li>
+      <li><a href="#projects" data-label="Projects"></a></li>
+      <li><a href="#web-games" data-label="Arcade"></a></li>
       <li><a href="#contest" data-label="Commissioned"></a></li>
       <li><a href="#skills" data-label="Skills"></a></li>
       <li><a href="#educations" data-label="Education"></a></li>
@@ -95,27 +106,59 @@
       <!-- [00] Intro -->
       <header id="home" class="scene hero">
         <div class="hero-meta">
-          <span class="mono">Portfolio &mdash; 2026</span>
-          <span class="mono">Seoul, KR</span>
+          <span class="mono">Portfolio &mdash; 2026.12</span>
+          <span class="mono">Seoul, KR · Multi-Platform Game &amp; Web</span>
         </div>
 
         <div class="hero-main">
-          <p class="eyebrow"><i class="dot"></i> Available for new projects</p>
+          <p class="eyebrow"><i class="dot"></i> Available for new projects &amp; collaborations</p>
           <h1 class="hero-title">
             <span class="line"><span>KIM</span></span>
             <span class="line"><span>DOYEON<em>.</em></span></span>
           </h1>
           <p class="hero-role">
             <span class="serif">Game &amp; Web</span> —
-            <span class="txt-type" data-wait="2200" data-words='["Developer","Creator","Problem Solver"]'></span>
+            <span
+              class="txt-type"
+              data-wait="2200"
+              data-words='["Game Developer","System Designer","Interactive Creator","Problem Solver"]'
+            ></span>
           </p>
           <p class="hero-sub">
-            몰입감 있는 게임 로직과 감각적인 인터랙티브 웹을 만듭니다.<br />
-            Unity로 만든 모바일 게임은 <b>Google Play에 정식 출시</b>되었습니다.
+            모바일(Unity) · PC(Unreal Engine 5) · Roblox · 인터랙티브 웹까지 직접 기획하고 출시합니다.<br />
+            <b>Google Play 정식 출시작(v1.2.9)</b>과 <b>Roblox 라이브 2종</b>, 그리고
+            <b>Steamworks 2027 여름 출시 예정작</b>을 개발하고 있습니다.
           </p>
+
           <div class="hero-cta">
-            <a href="#mallang-blast" class="btn btn-primary">대표 프로젝트 보기 <i class="fas fa-arrow-down"></i></a>
-            <a href="#about" class="btn btn-ghost">About me</a>
+            <a href="#projects" class="btn btn-primary magnetic">
+              프로젝트 보기 <i class="fas fa-arrow-down"></i>
+            </a>
+            <a href="#about" class="btn btn-ghost magnetic">
+              About me
+            </a>
+            <button type="button" class="btn btn-ghost magnetic" id="hero-cmd-btn">
+              <i class="fas fa-magnifying-glass"></i> 빠른 탐색
+            </button>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong class="metric-val" data-count="1.29" data-prefix="v" data-decimals="2" data-final="v1.2.9">v1.2.9</strong>
+              <span class="mono">Google Play Live</span>
+            </div>
+            <div class="metric-item">
+              <strong class="metric-val" data-count="2" data-suffix=" Live">2 Live</strong>
+              <span class="mono">Roblox Published</span>
+            </div>
+            <div class="metric-item">
+              <strong class="metric-val" data-final="2027 Summer">2027 Summer</strong>
+              <span class="mono">UE5 · Steamworks</span>
+            </div>
+            <div class="metric-item">
+              <strong class="metric-val" data-count="10" data-suffix="+">10+</strong>
+              <span class="mono">Web RPG · Services</span>
+            </div>
           </div>
         </div>
 
@@ -123,8 +166,8 @@
           <div class="scroll-hint"><i></i><span class="mono">Scroll</span></div>
           <div class="marquee" aria-hidden="true">
             <div class="marquee-track">
-              <span>Unity</span><span>C#</span><span>WebGL</span><span>JavaScript</span><span>React</span><span>Firebase</span><span>Blender</span><span>Figma</span>
-              <span>Unity</span><span>C#</span><span>WebGL</span><span>JavaScript</span><span>React</span><span>Firebase</span><span>Blender</span><span>Figma</span>
+              <span>Unity 6</span><span>C#</span><span>Unreal Engine 5</span><span>C++</span><span>Roblox Studio</span><span>Luau</span><span>TypeScript</span><span>Phaser 3</span><span>Three.js</span><span>React</span><span>Firebase</span><span>Meshy AI</span><span>Steamworks</span>
+              <span>Unity 6</span><span>C#</span><span>Unreal Engine 5</span><span>C++</span><span>Roblox Studio</span><span>Luau</span><span>TypeScript</span><span>Phaser 3</span><span>Three.js</span><span>React</span><span>Firebase</span><span>Meshy AI</span><span>Steamworks</span>
             </div>
           </div>
         </div>
@@ -139,31 +182,52 @@
           </div>
 
           <div class="about-grid">
-            <div class="about-photo rv">
-              <img src="asset/profile.jpg" alt="김도연 프로필 사진" />
-              <span class="photo-tag mono">Kim Doyeon</span>
+            <div class="about-statement rv">
+              <p class="lead">
+                기획부터 출시까지 끝까지 만드는 <span class="serif">개발자</span>,<br />
+                <strong>김도연</strong>입니다.
+              </p>
+              <div class="about-pillars">
+                <div class="pillar spotlight-card">
+                  <span class="mono">01 · DESIGN</span>
+                  <strong>플레이어 중심 기획</strong>
+                  <p>코어 루프 · 밸런스 시뮬레이션 · 수익 모델까지 직접 설계</p>
+                </div>
+                <div class="pillar spotlight-card">
+                  <span class="mono">02 · BUILD</span>
+                  <strong>멀티플랫폼 풀사이클 구현</strong>
+                  <p>Unity · UE5 · Roblox · Web RPG까지 엔진 경계 없는 개발</p>
+                </div>
+                <div class="pillar spotlight-card">
+                  <span class="mono">03 · LIVE</span>
+                  <strong>실서비스 출시 &amp; 라이브 운영</strong>
+                  <p>Google Play · Roblox 출시 및 Steamworks 2027 여름 준비</p>
+                </div>
+              </div>
             </div>
 
             <div class="about-body rv">
-              <p class="lead">
-                끊임없이 도전하는 <span class="serif">개발자</span>,<br />
-                <strong>김도연</strong>입니다.
-              </p>
               <p>
                 인덕대학교에서 게임&amp;VR콘텐츠 디자인을 전공하며 그래픽과 인터랙션의 본질을 배웠고,
-                생성형 AI 융합 웹개발 과정을 통해 사용자 중심의 서비스 로직과 구현 능력을 길렀습니다.
+                생성형 AI 융합 웹개발 과정을 통해 사용자 중심의 서비스 로직과 풀스택 구현 역량을 길렀습니다.
               </p>
               <p>
-                단순히 동작하는 코드를 넘어, 플레이어와 사용자에게 즐거움과 편리함을 주는
-                완성도 높은 결과물을 만드는 것을 가장 중요하게 생각합니다.
+                Unity 모바일 게임 Google Play 정식 출시 및 v1.2.9 라이브 운영, Roblox 2종 1인 출시,
+                2.5D/3D 멀티플레이 웹 RPG, 그리고 Unreal Engine 5 스팀 출시 예정작까지 —
+                플랫폼의 경계 없이 플레이어에게 즐거움을 주는 완성도 높은 경험을 만듭니다.
               </p>
 
               <dl class="facts">
                 <div><dt class="mono">Major</dt><dd>게임&amp;VR콘텐츠 디자인학과</dd></div>
-                <div><dt class="mono">Focus</dt><dd>모바일 게임 · 인터랙티브 웹</dd></div>
+                <div><dt class="mono">Focus</dt><dd>모바일(Unity) · PC(UE5) · Roblox · 인터랙티브 웹</dd></div>
+                <div><dt class="mono">Pipeline</dt><dd>1인 풀사이클 기획 · AI 에셋/자동화 · 실서버 라이브 운영</dd></div>
                 <div>
                   <dt class="mono">GitHub</dt>
-                  <dd><a href="https://github.com/kdy20716" target="_blank" rel="noopener">github.com/kdy20716 <i class="fas fa-arrow-up-right-from-square"></i></a></dd>
+                  <dd>
+                    <a href="https://github.com/kdy20716" target="_blank" rel="noopener">
+                      github.com/kdy20716 <i class="fas fa-arrow-up-right-from-square"></i>
+                    </a>
+                  </dd>
                 </div>
                 <div>
                   <dt class="mono">Contact</dt>
@@ -178,132 +242,498 @@
         </div>
       </section>
 
-      <!-- [02] Featured 01 : Mallang Blast -->
-      <section id="mallang-blast" class="scene">
+      <!-- [02] Unified Projects Showcase (All 6 Equal-Tier Works) -->
+      <section id="projects" class="scene">
         <div class="wrap">
           <div class="scene-head rv">
             <span class="idx mono">(02)</span>
-            <h2 class="scene-title">Featured <span class="serif">project</span></h2>
+            <h2 class="scene-title">Featured <span class="serif">projects</span></h2>
+            <p class="scene-sub">
+              모바일(Unity) · PC(Unreal Engine 5) · Roblox · 웹 RPG · 웹 서비스까지 직접 기획·개발한 주요 프로젝트입니다.
+            </p>
           </div>
 
-          <article class="feature">
-            <div class="feature-visual rv">
-              <div class="window">
-                <div class="window-bar"><i></i><i></i><i></i><span class="mono">play.google.com</span></div>
-                <img src="asset/mallang/google_play_banner.png" alt="말랑블라스트 구글 플레이 스토어 페이지" />
-              </div>
-              <div class="shots">
-                <img src="asset/mallang/mallang_title.png" alt="말랑블라스트 타이틀 화면" />
-                <img src="asset/mallang/mallang_gameplay.png" alt="말랑블라스트 인게임 화면" />
-              </div>
-            </div>
+          <div class="features-stack">
+            <!-- 01. Mallang Blast v1.2.9 -->
+            <article class="feature" id="mallang-blast" data-project-id="mallang-blast">
+              <div class="feature-visual rv">
+                <div class="window spotlight-card">
+                  <div class="window-bar">
+                    <i></i><i></i><i></i>
+                    <span class="mono stage-url">play.google.com · v1.2.9 official trailer</span>
+                    <span class="stage-badge mono">v1.2.9 LIVE</span>
+                  </div>
 
-            <div class="feature-info rv">
-              <div class="chips">
-                <span class="chip chip-accent"><i class="fab fa-google-play"></i> Live on Google Play</span>
-                <span class="chip">Android · WebGL</span>
-              </div>
-              <h3 class="feature-name">말랑블라스트<small>Mallang Blast</small></h3>
-              <p class="feature-desc">
-                귀여운 젤리 마스코트 블록을 8×8 보드에 드래그해 놓고, 가로·세로 줄을 채워 터뜨리는
-                캐주얼 블록 퍼즐 게임입니다. 구글 플레이 스토어에 정식 출시되었습니다.
-              </p>
+                  <div class="stage-view stage-landscape active" data-stage="trailer">
+                    <img src="asset/mallang/v129_promo_thumb.jpg" alt="말랑블라스트 v1.2.9 공식 프로모션 키아트" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="stage-view stage-phones" data-stage="gameplay">
+                    <figure class="mini-phone">
+                      <img src="asset/mallang/v129_lobby.png" alt="말랑블라스트 v1.2.9 메인 로비 화면" loading="lazy" decoding="async" />
+                      <figcaption class="mono">v1.2.9 Lobby</figcaption>
+                    </figure>
+                    <figure class="mini-phone">
+                      <img src="asset/mallang/v129_ingame.png" alt="말랑블라스트 v1.2.9 인게임 퍼즐 화면" loading="lazy" decoding="async" />
+                      <figcaption class="mono">8×8 Puzzle</figcaption>
+                    </figure>
+                  </div>
+                  <div class="stage-view stage-phones" data-stage="growth">
+                    <figure class="mini-phone">
+                      <img src="asset/mallang/v129_gacha.png" alt="시즌 1 픽업 소환 및 100회 확정 천장" loading="lazy" decoding="async" />
+                      <figcaption class="mono">Season 1 Gacha</figcaption>
+                    </figure>
+                    <figure class="mini-phone">
+                      <img src="asset/mallang/v129_detail.png" alt="말랑이 5각 레이더 차트 및 3단 돌파 고유 블록" loading="lazy" decoding="async" />
+                      <figcaption class="mono">Radar &amp; 3-Tier Block</figcaption>
+                    </figure>
+                  </div>
+                  <div class="stage-view stage-phones" data-stage="liveops">
+                    <figure class="mini-phone">
+                      <img src="asset/mallang/v129_ranking.png" alt="Firebase 실서버 월간 랭킹 TOP 100" loading="lazy" decoding="async" />
+                      <figcaption class="mono">Monthly TOP 100</figcaption>
+                    </figure>
+                    <figure class="mini-phone">
+                      <img src="asset/mallang/v129_pass.png" alt="시즌 1 말랑 패스 무료/프리미엄 트랙" loading="lazy" decoding="async" />
+                      <figcaption class="mono">Season 1 Pass</figcaption>
+                    </figure>
+                  </div>
+                </div>
 
-              <dl class="spec">
-                <div><dt class="mono">Engine</dt><dd>Unity 6 · C# · URP</dd></div>
-                <div><dt class="mono">Platform</dt><dd>Android (Google Play) · WebGL</dd></div>
-                <div><dt class="mono">Gameplay</dt><dd>드래그 앤 드롭 배치, 타임어택, SKIP / SPIN 아이템</dd></div>
-                <div><dt class="mono">Sound</dt><dd>로비·인게임 BGM, 효과음 시스템</dd></div>
-              </dl>
-
-              <div class="actions">
-                <a href="https://play.google.com/store/apps/details?id=com.MallangGames.MallangBlast" target="_blank" rel="noopener" class="btn btn-primary">
-                  <i class="fab fa-google-play"></i> Google Play에서 보기
-                </a>
-                <a href="https://kdy20716.github.io/mallang-blast/" target="_blank" rel="noopener" class="btn btn-ghost">
-                  웹에서 플레이 <i class="fas fa-arrow-up-right-from-square"></i>
-                </a>
+                <div class="stage-tabs" role="tablist" aria-label="말랑블라스트 스크린샷 전환">
+                  <button type="button" class="stage-tab active" data-target="trailer" data-label="play.google.com · v1.2.9 official trailer">
+                    <i class="fas fa-film"></i> 공식 키아트
+                  </button>
+                  <button type="button" class="stage-tab" data-target="gameplay" data-label="mallang-blast · lobby &amp; 8x8 puzzle">
+                    <i class="fas fa-gamepad"></i> 로비 · 퍼즐
+                  </button>
+                  <button type="button" class="stage-tab" data-target="growth" data-label="mallang-blast · pickup gacha &amp; radar stats">
+                    <i class="fas fa-star"></i> 픽업 · 5각 스탯
+                  </button>
+                  <button type="button" class="stage-tab" data-target="liveops" data-label="firebase · monthly ranking &amp; season 1 pass">
+                    <i class="fas fa-trophy"></i> 랭킹 · 시즌 패스
+                  </button>
+                </div>
               </div>
-            </div>
-          </article>
+
+              <div class="feature-info rv">
+                <div class="chips">
+                  <span class="chip chip-accent"><i class="fab fa-google-play"></i> Live on Google Play · v1.2.9</span>
+                  <span class="chip">Android · WebGL</span>
+                  <span class="chip">Firebase 실서버</span>
+                </div>
+                <h3 class="feature-name">말랑블라스트<small>Mallang Blast &mdash; v1.2.9 Live Edition</small></h3>
+                <p class="feature-desc">
+                  8×8 젤리 블록 퍼즐에 9종 말랑이·8종 인게임 배경 성장, 100회 확정 천장 픽업 소환,
+                  Firebase 실서버 월간 랭킹과 시즌 1 패스를 결합한 모바일 하이브리드 캐주얼 게임입니다.
+                  2026년 10월 정식 출시 이후 v1.2.9까지 지속적인 라이브 업데이트와 16:9/9:16 공식 영상 제작을 완료했습니다.
+                </p>
+
+                <dl class="spec">
+                  <div><dt class="mono">Engine</dt><dd>Unity 6 (URP) · C# 45+ 모듈 · 64비트 비트마스크 판정</dd></div>
+                  <div><dt class="mono">Live-Ops</dt><dd>Google Play 로그인 · <code>이름#4자리태그</code> · 실서버 월간 랭킹 TOP 100 · 시즌 1 패스</dd></div>
+                  <div><dt class="mono">Growth</dt><dd>9종 말랑이 3단 돌파 고유 블록 · 5각 레이더 차트 · 8종 인게임 배경 능력 성장</dd></div>
+                  <div><dt class="mono">Global</dt><dd>4개국어(한·영·일·중) 자동 검증 · 1만점 단위 난이도 제어 · AdMob 이어하기</dd></div>
+                </dl>
+
+                <div class="actions">
+                  <a href="https://play.google.com/store/apps/details?id=com.MallangGames.MallangBlast" target="_blank" rel="noopener" class="btn btn-primary magnetic">
+                    <i class="fab fa-google-play"></i> Google Play
+                  </a>
+                  <a href="asset/mallang/Mallang_Blast_Presentation.pdf" target="_blank" rel="noopener" class="btn btn-outline-accent magnetic">
+                    <i class="fas fa-file-pdf"></i> 최신 발표자료 PDF (v1.2.9)
+                  </a>
+                  <a href="https://kdy20716.github.io/mallang-blast/" target="_blank" rel="noopener" class="btn btn-ghost magnetic">
+                    WebGL 플레이 <i class="fas fa-arrow-up-right-from-square"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 02. Heir to the Sky (Unreal Engine 5 / Steamworks) -->
+            <article class="feature reverse" id="heir-to-the-sky" data-project-id="heir-to-the-sky">
+              <div class="feature-visual rv">
+                <div class="window spotlight-card">
+                  <div class="window-bar">
+                    <i></i><i></i><i></i>
+                    <span class="mono stage-url">steamworks · unreal engine 5.8 · 10,000m tower</span>
+                    <span class="stage-badge stage-badge-teal mono">2027 SUMMER</span>
+                  </div>
+
+                  <div class="stage-view stage-landscape active" data-stage="tower">
+                    <img src="asset/heir-to-the-sky/high_tower.png" alt="천공의 계승자 10,000m 수직 하늘섬 등반 타워" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="stage-view stage-landscape" data-stage="vista">
+                    <img src="asset/heir-to-the-sky/high_vista.png" alt="천공의 계승자 절차 생성 발판 및 초원 원경" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="stage-view stage-landscape" data-stage="world">
+                    <img src="asset/heir-to-the-sky/vista_air.jpg" alt="천공의 계승자 260km 지형 반경과 성층권 경로" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="stage-view stage-landscape" data-stage="title">
+                    <img src="asset/heir-to-the-sky/title.jpg" alt="천공의 계승자 타이틀 화면" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+
+                <div class="stage-tabs" role="tablist" aria-label="천공의 계승자 스크린샷 전환">
+                  <button type="button" class="stage-tab active" data-target="tower" data-label="steamworks · unreal engine 5.8 · 10,000m tower">
+                    <i class="fas fa-mountain"></i> 하늘섬 타워
+                  </button>
+                  <button type="button" class="stage-tab" data-target="vista" data-label="heir-to-the-sky · procedural vista">
+                    <i class="fas fa-cloud"></i> 초원 원경
+                  </button>
+                  <button type="button" class="stage-tab" data-target="world" data-label="heir-to-the-sky · 260km world terrain">
+                    <i class="fas fa-globe"></i> 260km 지형
+                  </button>
+                  <button type="button" class="stage-tab" data-target="title" data-label="heir-to-the-sky · title screen">
+                    <i class="fas fa-flag"></i> 타이틀
+                  </button>
+                </div>
+              </div>
+
+              <div class="feature-info rv">
+                <div class="chips">
+                  <span class="chip chip-steam"><i class="fab fa-steam"></i> Steamworks 개설 · 제작중</span>
+                  <span class="chip chip-accent"><i class="fas fa-calendar-check"></i> 2027 여름 출시 예정</span>
+                  <span class="chip">Unreal Engine 5.8 · C++</span>
+                </div>
+                <h3 class="feature-name">천공의 계승자<small>Skybound: Heirs of the Sky</small></h3>
+                <p class="feature-desc">
+                  <b>젤다의 전설</b>의 광활한 어드벤처 감성에 <b>온리업(Only Up)</b> 스타일의 수직 등반 긴장감을 결합한
+                  3인칭 액션 어드벤처입니다. 지상 초원에서 하늘 끝 10,000m 정상까지 패러세일과 고도별 해금 기술 4종으로 오릅니다.
+                </p>
+
+                <div class="steam-callout">
+                  <div class="steam-callout-head">
+                    <i class="fab fa-steam"></i>
+                    <span>Steamworks 개설 &amp; 유저 소통 개발 로드맵</span>
+                  </div>
+                  <p>
+                    아직 제작 중인 프로젝트이지만 <b>Steamworks 개설을 완료</b>했으며, 개발 과정을 유저들과 꾸준히 소통하며
+                    순차적으로 공개할 예정입니다. 정식 출시는 <b>2027년 여름</b>을 목표로 하고 있습니다.
+                  </p>
+                </div>
+
+                <dl class="spec">
+                  <div><dt class="mono">Engine</dt><dd>Unreal Engine 5.8 · C++ 10,500+줄(33파일) · Python 15종 자동화</dd></div>
+                  <div><dt class="mono">Design</dt><dd>500m 바람 대시 · 1km 차징 점프 · 2km 바람 로프 · 3km 천공 대포 · 10개 바이옴</dd></div>
+                  <div><dt class="mono">Visual</dt><dd>Lumen · Nanite · Megascans 실사 배경 + Custom Stencil 툰 캐릭터 · Meshy AI</dd></div>
+                </dl>
+
+                <div class="actions">
+                  <button type="button" class="btn btn-primary magnetic open-project-modal" data-project-id="heir-to-the-sky">
+                    <i class="fas fa-images"></i> 개발 상세 보기
+                  </button>
+                  <a href="https://github.com/kdy20716/Heir_to_the_Sky" target="_blank" rel="noopener" class="btn btn-ghost magnetic">
+                    <i class="fab fa-github"></i> GitHub <i class="fas fa-arrow-up-right-from-square"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 03. Sky Dash (Roblox) -->
+            <article class="feature" id="skydash" data-project-id="skydash">
+              <div class="feature-visual rv">
+                <div class="window spotlight-card">
+                  <div class="window-bar">
+                    <i></i><i></i><i></i>
+                    <span class="mono stage-url">roblox.com/games/112202436911534</span>
+                    <span class="stage-badge mono">ROBLOX LIVE</span>
+                  </div>
+
+                  <div class="stage-view stage-landscape active" data-stage="hero">
+                    <img src="asset/skydash/hero.jpg" alt="Sky Dash 숫자 장애물 돌파 트랙" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="stage-view stage-landscape" data-stage="island">
+                    <img src="asset/skydash/island.jpg" alt="Sky Dash 하늘섬 월드와 러닝 트랙" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="stage-view stage-landscape" data-stage="pets">
+                    <img src="asset/skydash/pets.jpg" alt="Sky Dash 8종 알 부화 및 36종 펫 수집" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+
+                <div class="stage-tabs cols-3" role="tablist" aria-label="Sky Dash 스크린샷 전환">
+                  <button type="button" class="stage-tab active" data-target="hero" data-label="roblox.com/games/112202436911534">
+                    <i class="fas fa-bolt"></i> 돌파 트랙
+                  </button>
+                  <button type="button" class="stage-tab" data-target="island" data-label="sky-dash · 8 sky worlds">
+                    <i class="fas fa-map"></i> 하늘섬 월드
+                  </button>
+                  <button type="button" class="stage-tab" data-target="pets" data-label="sky-dash · 36 pets &amp; rebirth">
+                    <i class="fas fa-paw"></i> 36종 펫 수집
+                  </button>
+                </div>
+              </div>
+
+              <div class="feature-info rv">
+                <div class="chips">
+                  <span class="chip chip-roblox"><i class="fas fa-cubes"></i> Roblox 공개 출시</span>
+                  <span class="chip">Luau 12,800+줄</span>
+                  <span class="chip">1인 10일 출시</span>
+                </div>
+                <h3 class="feature-name">Sky Dash<small>달리며 성장하는 로블록스 러닝 시뮬레이터</small></h3>
+                <p class="feature-desc">
+                  레벨이 곧 이동속도가 되어 달릴수록 빨라지고, 더 큰 숫자 장애물을 부수며 8개 월드와 끝없는 트랙을
+                  정복하는 성장형 러너 게임입니다. 기획·밸런스·수익 모델·출시까지 10일 만에 1인 완결했습니다.
+                </p>
+
+                <dl class="spec">
+                  <div><dt class="mono">Design</dt><dd><code>간격 = 이동속도 × 1.8초</code> 동적 규칙 · 밸런스 시뮬레이터 · 펫/환생/56개 상품</dd></div>
+                  <div><dt class="mono">Skills</dt><dd>Roblox Studio · Luau · Rojo · Open Cloud API · Meshy AI 3D 꾸미기 파이프라인</dd></div>
+                  <div><dt class="mono">Tech</dt><dd>서버 권한 판정 · DataStore 세션 잠금 · 씬 스트리밍(5.5만 부품 최적화) · 14개 언어</dd></div>
+                </dl>
+
+                <div class="actions">
+                  <a href="https://www.roblox.com/games/112202436911534" target="_blank" rel="noopener" class="btn btn-primary magnetic">
+                    <i class="fas fa-play"></i> Roblox에서 플레이
+                  </a>
+                  <a href="asset/skydash/SkyDash_Portfolio.pdf" target="_blank" rel="noopener" class="btn btn-outline-accent magnetic">
+                    <i class="fas fa-file-pdf"></i> 포트폴리오 PDF
+                  </a>
+                  <button type="button" class="btn btn-ghost magnetic open-project-modal" data-project-id="skydash">
+                    상세 보기
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 04. OX Quiz Survival (Roblox) -->
+            <article class="feature reverse" id="ox-game" data-project-id="ox-game">
+              <div class="feature-visual rv">
+                <div class="window spotlight-card">
+                  <div class="window-bar">
+                    <i></i><i></i><i></i>
+                    <span class="mono stage-url">roblox.com/games/136856742713632</span>
+                    <span class="stage-badge mono">ROBLOX LIVE · v23</span>
+                  </div>
+
+                  <div class="stage-view stage-landscape active" data-stage="thumb1">
+                    <img src="asset/ox-game/thumbnail1.png" alt="OX Quiz Survival 대표 키아트" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="stage-view stage-landscape" data-stage="arena">
+                    <img src="asset/ox-game/overview.jpg" alt="OX Quiz Survival 오답 타일 붕괴 용암 경기장" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="stage-view stage-landscape" data-stage="thumb2">
+                    <img src="asset/ox-game/thumbnail2.png" alt="OX Quiz Survival 100인 서바이벌 6개 언어" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+
+                <div class="stage-tabs cols-3" role="tablist" aria-label="OX Quiz Survival 스크린샷 전환">
+                  <button type="button" class="stage-tab active" data-target="thumb1" data-label="roblox.com/games/136856742713632">
+                    <i class="fas fa-fire"></i> 대표 키아트
+                  </button>
+                  <button type="button" class="stage-tab" data-target="arena" data-label="ox-quiz-survival · lava arena">
+                    <i class="fas fa-skull"></i> 용암 아레나
+                  </button>
+                  <button type="button" class="stage-tab" data-target="thumb2" data-label="ox-quiz-survival · 100 players · 6 languages">
+                    <i class="fas fa-earth-asia"></i> 100인 · 6개국어
+                  </button>
+                </div>
+              </div>
+
+              <div class="feature-info rv">
+                <div class="chips">
+                  <span class="chip chip-roblox"><i class="fas fa-cubes"></i> Roblox 공개 출시 · v23</span>
+                  <span class="chip">100인 서바이벌</span>
+                  <span class="chip">Luau 11K+ · 30모듈</span>
+                </div>
+                <h3 class="feature-name">OX Quiz Survival<small>지옥의 100인 OX 퀴즈 서바이벌</small></h3>
+                <p class="feature-desc">
+                  최대 100명이 10초 안에 O·X를 고르고, 유리벽이 닫힌 뒤 오답 쪽 바닥 타일이 하나씩 용암으로
+                  무너지는 서바이벌 퀴즈 게임입니다. 혼자 플레이와 진행 중 중간 참가까지 지원하며 공개 출시 중입니다.
+                </p>
+
+                <dl class="spec">
+                  <div><dt class="mono">Design</dt><dd>1,156문항(킬러 107) · 5인 이하 투명 모드 · 전원 패자부활 · 칭호 25종 · TOP 100</dd></div>
+                  <div><dt class="mono">Skills</dt><dd>Roblox Studio · Luau(서버10/클라14/공용6 모듈) · Rojo · Meshy AI 프리미엄 아이템</dd></div>
+                  <div><dt class="mono">Tech</dt><dd>서버 권한 판정·치트 처형(지옥의 눈) · 6개국어 개인 전광판 · DataStore 락 &amp; 영수증 검증</dd></div>
+                </dl>
+
+                <div class="actions">
+                  <a href="https://www.roblox.com/games/136856742713632" target="_blank" rel="noopener" class="btn btn-primary magnetic">
+                    <i class="fas fa-play"></i> Roblox에서 플레이
+                  </a>
+                  <a href="asset/ox-game/OX_Quiz_Survival_Portfolio.pdf" target="_blank" rel="noopener" class="btn btn-outline-accent magnetic">
+                    <i class="fas fa-file-pdf"></i> 포트폴리오 PDF
+                  </a>
+                  <button type="button" class="btn btn-ghost magnetic open-project-modal" data-project-id="ox-game">
+                    상세 보기
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 05. Lumi Stella (Web RPG + Farming Sim) -->
+            <article class="feature" id="lumi-stella" data-project-id="lumi-stella">
+              <div class="feature-visual rv">
+                <div class="window spotlight-card">
+                  <div class="window-bar">
+                    <i></i><i></i><i></i>
+                    <span class="mono stage-url">lumistella.vercel.app · starlight farm</span>
+                    <span class="stage-badge stage-badge-teal mono">제작중 · WIP</span>
+                  </div>
+
+                  <div class="stage-view stage-landscape active" data-stage="farm">
+                    <img src="asset/lumi-stella/02_starlight_farm.png" alt="루미 스텔라 별빛 농장" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="stage-view stage-landscape" data-stage="diorama">
+                    <img src="asset/lumi-stella/03_diorama_town.png" alt="루미 스텔라 2.5D/3D 디오라마 마을" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="stage-view stage-landscape" data-stage="battle">
+                    <img src="asset/lumi-stella/09_legendary_battle.png" alt="루미 스텔라 전설의 루미 배틀 연출" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="stage-view stage-landscape" data-stage="title">
+                    <img src="asset/lumi-stella/01_title_screen.png" alt="루미 스텔라 타이틀 화면" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+
+                <div class="stage-tabs" role="tablist" aria-label="루미 스텔라 스크린샷 전환">
+                  <button type="button" class="stage-tab active" data-target="farm" data-label="lumistella.vercel.app · starlight farm">
+                    <i class="fas fa-seedling"></i> 별빛 농장
+                  </button>
+                  <button type="button" class="stage-tab" data-target="diorama" data-label="lumi-stella · 3d diorama town">
+                    <i class="fas fa-cube"></i> 3D 디오라마
+                  </button>
+                  <button type="button" class="stage-tab" data-target="battle" data-label="lumi-stella · legendary battle">
+                    <i class="fas fa-dragon"></i> 전설 배틀
+                  </button>
+                  <button type="button" class="stage-tab" data-target="title" data-label="lumi-stella · multi &amp; story mode">
+                    <i class="fas fa-house"></i> 타이틀
+                  </button>
+                </div>
+              </div>
+
+              <div class="feature-info rv">
+                <div class="chips">
+                  <span class="chip chip-steam"><i class="fas fa-seedling"></i> Web RPG · 제작중</span>
+                  <span class="chip">Phaser 3 + Three.js</span>
+                  <span class="chip">Socket.io 멀티</span>
+                </div>
+                <h3 class="feature-name">루미 스텔라<small>Lumi Stella &mdash; 포켓몬 × 스타듀밸리 웹 게임</small></h3>
+                <p class="feature-desc">
+                  포켓몬 스타일의 몬스터 수집·턴제 배틀 RPG에 스타듀밸리 스타일의 자급자족 농장·채집·제작을 결합한
+                  2.5D/3D 디오라마 멀티플레이 웹 게임입니다. 내 밭과 17개 마을에서 회복약·포획볼을 직접 만들어 모험합니다.
+                </p>
+
+                <dl class="spec">
+                  <div><dt class="mono">Design</dt><dd>자급자족 RPG 루프 · 178개 맵 · 8대 체육관 기믹 퍼즐 · 루미 122종 · 생활 도감 90종</dd></div>
+                  <div><dt class="mono">Skills</dt><dd>TypeScript(27.5K+줄) · Vite · Phaser 3 + Three.js · Node.js/Socket.io · Firebase · PayPal v2</dd></div>
+                  <div><dt class="mono">Pipeline</dt><dd>싱글/멀티 단일 로직 추상화 · 코드 생성 픽셀아트 · WebAudio 28곡 합성 · 별빛 교도소 안티치트</dd></div>
+                </dl>
+
+                <div class="actions">
+                  <a href="asset/lumi-stella/Lumi-Stella-Portfolio.pdf" target="_blank" rel="noopener" class="btn btn-primary magnetic">
+                    <i class="fas fa-file-pdf"></i> 포트폴리오 PDF
+                  </a>
+                  <a href="https://lumistella.vercel.app/" target="_blank" rel="noopener" class="btn btn-outline-accent magnetic">
+                    웹 데모 플레이 <i class="fas fa-arrow-up-right-from-square"></i>
+                  </a>
+                  <button type="button" class="btn btn-ghost magnetic open-project-modal" data-project-id="lumi-stella">
+                    상세 보기
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 06. PickPick (Web Service) -->
+            <article class="feature reverse" id="pickpick" data-project-id="pickpick">
+              <div class="feature-visual rv">
+                <div class="window spotlight-card">
+                  <div class="window-bar">
+                    <i></i><i></i><i></i>
+                    <span class="mono stage-url">pickpick.dev · 1 vs 1 image vote</span>
+                    <span class="stage-badge mono">WEB SERVICE</span>
+                  </div>
+
+                  <div class="stage-view stage-landscape stage-top active" data-stage="banner">
+                    <img src="asset/pickpick/pickpick_banner.png" alt="픽픽 메인 화면" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="stage-view stage-landscape stage-top" data-stage="main">
+                    <img src="asset/pickpick/pickpick_main.png" alt="픽픽 1 vs 1 투표 인터페이스" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="stage-view stage-landscape stage-top" data-stage="role">
+                    <img src="asset/pickpick/pickpick_role.png" alt="픽픽 서비스 설계 및 역할 구조" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+
+                <div class="stage-tabs cols-3" role="tablist" aria-label="픽픽 스크린샷 전환">
+                  <button type="button" class="stage-tab active" data-target="banner" data-label="pickpick.dev · 1 vs 1 image vote">
+                    <i class="fas fa-poll"></i> 메인 화면
+                  </button>
+                  <button type="button" class="stage-tab" data-target="main" data-label="pickpick.dev · live voting">
+                    <i class="fas fa-check-double"></i> 1 vs 1 투표
+                  </button>
+                  <button type="button" class="stage-tab" data-target="role" data-label="pickpick · architecture &amp; role">
+                    <i class="fas fa-diagram-project"></i> 서비스 설계
+                  </button>
+                </div>
+              </div>
+
+              <div class="feature-info rv">
+                <div class="chips">
+                  <span class="chip chip-accent"><i class="fas fa-poll"></i> Web Service</span>
+                  <span class="chip">기획 · 설계 · 개발</span>
+                </div>
+                <h3 class="feature-name">픽픽<small>PickPick &mdash; 1 vs 1 이미지 투표 커뮤니티</small></h3>
+                <p class="feature-desc">
+                  사소한 일상에서 결정을 내리기 힘들 때 사람들의 선택을 빠르게 확인할 수 있는 웹 서비스입니다.
+                  두 가지 선택지를 가볍게 비교하고 투표 한 번으로 오늘의 선택을 완성합니다.
+                </p>
+
+                <dl class="spec">
+                  <div><dt class="mono">Vote</dt><dd>1 vs 1 이미지 투표</dd></div>
+                  <div><dt class="mono">Create</dt><dd>누구나 투표 주제 직접 생성</dd></div>
+                  <div><dt class="mono">Ranking</dt><dd>실시간 인기 투표 랭킹 및 상세 결과 보기</dd></div>
+                  <div><dt class="mono">Docs</dt><dd>서비스 기획·화면 설계 PDF 전체 문서화</dd></div>
+                </dl>
+
+                <div class="actions">
+                  <a href="asset/pickpick/픽픽.pdf" target="_blank" rel="noopener" class="btn btn-primary magnetic">
+                    <i class="fas fa-file-pdf"></i> 기획서 · 소개서 PDF
+                  </a>
+                  <a href="https://pickpick.dev/" target="_blank" rel="noopener" class="btn btn-outline-accent magnetic">
+                    서비스 바로가기 <i class="fas fa-arrow-up-right-from-square"></i>
+                  </a>
+                  <button type="button" class="btn btn-ghost magnetic open-project-modal" data-project-id="pickpick">
+                    상세 보기
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
-      <!-- [03] Featured 02 : PickPick -->
-      <section id="pickpick" class="scene">
-        <div class="wrap">
-          <div class="scene-head rv">
-            <span class="idx mono">(03)</span>
-            <h2 class="scene-title">Web <span class="serif">service</span></h2>
-          </div>
-
-          <article class="feature reverse">
-            <div class="feature-visual rv">
-              <div class="window">
-                <div class="window-bar"><i></i><i></i><i></i><span class="mono">pickpick</span></div>
-                <img src="asset/pickpick/pickpick_banner.png" alt="픽픽 메인 화면 - 결정하기 어려울 땐 픽픽!" />
-              </div>
-            </div>
-
-            <div class="feature-info rv">
-              <div class="chips">
-                <span class="chip chip-accent"><i class="fas fa-poll"></i> Web Service</span>
-                <span class="chip">기획 · 설계 · 개발</span>
-              </div>
-              <h3 class="feature-name">픽픽<small>PickPick</small></h3>
-              <p class="feature-desc">
-                사소한 일상에서 결정을 내리기 힘들 때, 사람들의 선택을 빠르게 확인할 수 있는 웹 서비스입니다.
-                두 가지 선택지를 가볍게 비교하고 투표 한 번으로 오늘의 선택을 완성합니다.
-              </p>
-
-              <dl class="spec">
-                <div><dt class="mono">Vote</dt><dd>1 vs 1 이미지 투표</dd></div>
-                <div><dt class="mono">Create</dt><dd>누구나 투표 주제 직접 생성</dd></div>
-                <div><dt class="mono">Ranking</dt><dd>인기 투표 랭킹 및 상세 결과 보기</dd></div>
-                <div><dt class="mono">Docs</dt><dd>서비스 기획·화면 설계 PDF 문서화</dd></div>
-              </dl>
-
-              <div class="actions">
-                <a href="asset/pickpick/픽픽.pdf" target="_blank" rel="noopener" class="btn btn-primary">
-                  <i class="fas fa-file-pdf"></i> 기획서 · 상세 소개서 (PDF)
-                </a>
-                <a href="https://pickpick.dev/" target="_blank" rel="noopener" class="btn btn-ghost">
-                  서비스 바로가기 <i class="fas fa-arrow-up-right-from-square"></i>
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- [04] Web games -->
+      <!-- [03] Web Game Arcade -->
       <section id="web-games" class="scene">
         <div class="wrap">
           <div class="scene-head rv">
-            <span class="idx mono">(04)</span>
-            <h2 class="scene-title">Web <span class="serif">games</span></h2>
-            <p class="scene-sub">HTML5 Canvas와 JavaScript로 만든 웹 게임 모음. 카드를 눌러 설명을 보거나 바로 플레이해 보세요.</p>
+            <span class="idx mono">(03)</span>
+            <h2 class="scene-title">Web <span class="serif">arcade</span></h2>
+            <p class="scene-sub">
+              HTML5 Canvas와 JavaScript로 제작한 인터랙티브 미니게임 컬렉션. 카드를 눌러 설명을 보거나 브라우저에서 바로 플레이해 보세요.
+            </p>
           </div>
 
-          <div class="games-grid">
-            <div class="game-card rv" data-title="Web Game Arcade (게임 모음집)" data-desc="모든 웹 게임을 한곳에 모아둔 아케이드 스타일의 포털 페이지입니다. 게임 카드를 눌러 다양한 프로젝트를 바로 즐겨보세요." data-url="game/game-list.html">
-              <div class="game-thumb arcade-thumb">
-                <i class="fas fa-gamepad"></i>
-                <b>GAME ARCADE</b>
-              </div>
-              <div class="game-meta">
-                <span class="num mono">00</span>
-                <h3>Game Arcade</h3>
-                <p>전체 웹 게임 모음 포털</p>
-              </div>
-              <div class="game-btns">
-                <span class="mini view-desc">Info</span>
-                <span class="mini play-now">Play <i class="fas fa-arrow-up-right-from-square"></i></span>
+          <!-- Portal Banner (eliminates 9th orphan card -> clean 4x2 grid below!) -->
+          <a href="game/game-list.html" target="_blank" rel="noopener" class="arcade-portal spotlight-card rv">
+            <div class="arcade-portal-left">
+              <div class="portal-icon"><i class="fas fa-gamepad"></i></div>
+              <div>
+                <span class="mono" style="color: var(--accent);">00 · PORTAL HUB</span>
+                <h3>Web Game Arcade (전체 미니게임 모음 포털)</h3>
+                <p>8종의 웹 게임을 한곳에서 탐색하고 바로 플레이할 수 있는 아케이드 스타일 포털 페이지입니다.</p>
               </div>
             </div>
+            <span class="btn btn-primary btn-sm">포털 열기 <i class="fas fa-arrow-up-right-from-square"></i></span>
+          </a>
 
-            <div class="game-card rv" data-title="Suika Game (수박게임)" data-desc="2월 11일부터 12일까지 작업한 수박게임 프로젝트입니다. 같은 과일끼리 부딪히면 합쳐져 더 큰 과일이 되는 물리 기반 퍼즐 게임입니다." data-url="game/suika/suika.html">
-              <div class="game-thumb"><img src="asset/suika.png" alt="Suika Game" /></div>
+          <div class="games-grid">
+            <div
+              class="game-card spotlight-card rv"
+              data-title="Suika Game (수박게임)"
+              data-desc="물리 엔진을 적용해 같은 과일끼리 부딪히면 합쳐져 더 큰 과일이 되는 물리 기반 퍼즐 게임입니다."
+              data-url="game/suika/suika.html"
+            >
+              <div class="game-thumb"><img src="asset/suika.png" alt="Suika Game" loading="lazy" decoding="async" /></div>
               <div class="game-meta">
                 <span class="num mono">01</span>
                 <h3>Suika Game</h3>
@@ -315,8 +745,13 @@
               </div>
             </div>
 
-            <div class="game-card rv" data-title="Liar's Roulette (라이어스 룰렛)" data-desc="2월 19일부터 2월 23일까지 작업한 라이어스 룰렛 게임입니다. 전략과 운이 필요한 심리 게임 프로젝트입니다." data-url="game/liars-roulette/liars-roulette.html">
-              <div class="game-thumb"><img src="asset/liars_roulette.png" alt="Liar's Roulette" /></div>
+            <div
+              class="game-card spotlight-card rv"
+              data-title="Liar's Roulette (라이어스 룰렛)"
+              data-desc="전략과 확률, 심리적 긴장감이 교차하는 웹 기반 카드 룰렛 심리 게임입니다."
+              data-url="game/liars-roulette/liars-roulette.html"
+            >
+              <div class="game-thumb"><img src="asset/liars_roulette.png" alt="Liar's Roulette" loading="lazy" decoding="async" /></div>
               <div class="game-meta">
                 <span class="num mono">02</span>
                 <h3>Liar's Roulette</h3>
@@ -328,8 +763,13 @@
               </div>
             </div>
 
-            <div class="game-card rv" data-title="Pocketball (포켓볼)" data-desc="2월 24일에 물리 엔진을 활용해 작업한 포켓볼 게임입니다. 정교한 샷으로 공을 넣어보세요!" data-url="game/pocket-ball/pocket-ball.html">
-              <div class="game-thumb"><img src="asset/pocketball.jpg" alt="Pocketball" /></div>
+            <div
+              class="game-card spotlight-card rv"
+              data-title="Pocketball (포켓볼)"
+              data-desc="탄성 충돌과 마찰 물리 연산을 활용해 정교한 각도 샷을 구현한 포켓볼 게임입니다."
+              data-url="game/pocket-ball/pocket-ball.html"
+            >
+              <div class="game-thumb"><img src="asset/pocketball.jpg" alt="Pocketball" loading="lazy" decoding="async" /></div>
               <div class="game-meta">
                 <span class="num mono">03</span>
                 <h3>Pocketball</h3>
@@ -341,8 +781,13 @@
               </div>
             </div>
 
-            <div class="game-card rv" data-title="Tetris (테트리스)" data-desc="아이템전과 2P 멀티플레이를 지원하는 웹 기반 테트리스 게임입니다. 블록을 맞춰 줄을 없애보세요!" data-url="game/tetris/tetris.html">
-              <div class="game-thumb"><img src="asset/tetris.png" alt="Tetris" onerror="this.style.display='none'" /></div>
+            <div
+              class="game-card spotlight-card rv"
+              data-title="Tetris (테트리스)"
+              data-desc="특수 아이템전과 2P 멀티플레이를 지원하는 웹 기반 테트리스 게임입니다."
+              data-url="game/tetris/tetris.html"
+            >
+              <div class="game-thumb"><img src="asset/tetris.png" alt="Tetris" loading="lazy" decoding="async" onerror="this.style.display='none'" /></div>
               <div class="game-meta">
                 <span class="num mono">04</span>
                 <h3>Tetris</h3>
@@ -354,8 +799,13 @@
               </div>
             </div>
 
-            <div class="game-card rv" data-title="Yacht Dice (야추 다이스)" data-desc="주사위를 굴려 족보를 완성하는 전략 보드 게임입니다." data-url="game/yacht-dice/yacht.html">
-              <div class="game-thumb"><img src="asset/yacht_dice.png" alt="Yacht Dice" onerror="this.style.display='none'" /></div>
+            <div
+              class="game-card spotlight-card rv"
+              data-title="Yacht Dice (야추 다이스)"
+              data-desc="5개의 주사위를 굴려 전략적으로 족보를 완성하는 클래식 보드 게임입니다."
+              data-url="game/yacht-dice/yacht.html"
+            >
+              <div class="game-thumb"><img src="asset/yacht_dice.png" alt="Yacht Dice" loading="lazy" decoding="async" onerror="this.style.display='none'" /></div>
               <div class="game-meta">
                 <span class="num mono">05</span>
                 <h3>Yacht Dice</h3>
@@ -367,8 +817,13 @@
               </div>
             </div>
 
-            <div class="game-card rv" data-title="Snowfall (스노우폴)" data-desc="설원을 질주하는 3D 스키 액션 게임입니다. 눈 덮인 코스를 달리며 장애물을 피해보세요." data-url="https://kdy20716-droid.github.io/ski-3d-game/">
-              <div class="game-thumb"><img src="asset/SNOWFALL.png" alt="Snowfall" /></div>
+            <div
+              class="game-card spotlight-card rv"
+              data-title="Snowfall (스노우폴)"
+              data-desc="설원을 질주하며 장애물을 피하는 3D 웹 스키 액션 게임입니다."
+              data-url="https://kdy20716-droid.github.io/ski-3d-game/"
+            >
+              <div class="game-thumb"><img src="asset/SNOWFALL.png" alt="Snowfall" loading="lazy" decoding="async" /></div>
               <div class="game-meta">
                 <span class="num mono">06</span>
                 <h3>Snowfall</h3>
@@ -380,8 +835,13 @@
               </div>
             </div>
 
-            <div class="game-card rv" data-title="CatFishing (캣피슁)" data-desc="물고기를 낚고 상점에서 대화하며 바다를 탐험하는 힐링 낚시 게임입니다." data-url="https://kdy20716-droid.github.io/CatFishing/">
-              <div class="game-thumb"><img src="asset/catfishing.png" alt="CatFishing" /></div>
+            <div
+              class="game-card spotlight-card rv"
+              data-title="CatFishing (캣피슁)"
+              data-desc="물고기를 낚고 상점에서 대화하며 바다를 탐험하는 힐링 낚시 게임입니다."
+              data-url="https://kdy20716-droid.github.io/CatFishing/"
+            >
+              <div class="game-thumb"><img src="asset/catfishing.png" alt="CatFishing" loading="lazy" decoding="async" /></div>
               <div class="game-meta">
                 <span class="num mono">07</span>
                 <h3>CatFishing</h3>
@@ -393,8 +853,13 @@
               </div>
             </div>
 
-            <div class="game-card rv" data-title="Jump King (점프 킹)" data-desc="정상을 향한 도약! 울창한 숲에서 시작해 안개 언덕, 설산 절벽, 구름바다를 뚫고 우주 정상의 황금 왕관에 도달하는 정밀 점프 플랫포머 게임입니다." data-url="game/jump-king/jump-king.html">
-              <div class="game-thumb"><img src="asset/jump_king.png" alt="Jump King" /></div>
+            <div
+              class="game-card spotlight-card rv"
+              data-title="Jump King (점프 킹)"
+              data-desc="울창한 숲에서 안개 언덕, 설산 절벽, 구름바다를 뚫고 우주 정상의 황금 왕관에 도달하는 정밀 도약 플랫포머 게임입니다."
+              data-url="game/jump-king/jump-king.html"
+            >
+              <div class="game-thumb"><img src="asset/jump_king.png" alt="Jump King" loading="lazy" decoding="async" /></div>
               <div class="game-meta">
                 <span class="num mono">08</span>
                 <h3>Jump King</h3>
@@ -409,18 +874,18 @@
         </div>
       </section>
 
-      <!-- [05] Commissioned work -->
+      <!-- [04] Commissioned work -->
       <section id="contest" class="scene">
         <div class="wrap">
           <div class="scene-head rv">
-            <span class="idx mono">(05)</span>
+            <span class="idx mono">(04)</span>
             <h2 class="scene-title">Commissioned <span class="serif">work</span></h2>
-            <p class="scene-sub">학교(학과)로부터 의뢰를 받아 제작한 페이지입니다.</p>
+            <p class="scene-sub">학교(학과)로부터 의뢰를 받아 제작한 e스포츠 대회 웹 페이지와 실시간 경매 대시보드입니다.</p>
           </div>
 
           <div class="contest-grid">
-            <a class="contest-card rv" href="contest/contest.html" target="_blank" rel="noopener">
-              <div class="contest-img"><img src="asset/valorant_banner.png" alt="VALORANT 대회 메인 페이지" /></div>
+            <a class="contest-card spotlight-card rv" href="contest/contest.html" target="_blank" rel="noopener">
+              <div class="contest-img"><img src="asset/valorant_banner.png" alt="VALORANT 대회 메인 페이지" loading="lazy" decoding="async" /></div>
               <div class="contest-body">
                 <span class="chip">학교 의뢰 제작</span>
                 <h3>VALORANT Tournament Page</h3>
@@ -429,7 +894,7 @@
               </div>
             </a>
 
-            <a class="contest-card rv" href="contest/auction.html" target="_blank" rel="noopener">
+            <a class="contest-card spotlight-card rv" href="contest/auction.html" target="_blank" rel="noopener">
               <div class="contest-img auction-img">
                 <i class="fas fa-gavel"></i>
                 <b>AUCTION</b>
@@ -445,32 +910,22 @@
         </div>
       </section>
 
-      <!-- [06] Skills -->
+      <!-- [05] Skills -->
       <section id="skills" class="scene">
         <div class="wrap">
           <div class="scene-head rv">
-            <span class="idx mono">(06)</span>
+            <span class="idx mono">(05)</span>
             <h2 class="scene-title">Skills &amp; <span class="serif">tools</span></h2>
+            <p class="scene-sub">실제 프로젝트 출시와 라이브 운영 과정에서 검증한 게임 엔진 · 웹 · 백엔드 · AI 파이프라인 스택입니다.</p>
           </div>
 
           <div class="skills-grid">
-            <div class="skill-block rv">
-              <h3><i class="fas fa-code"></i> Web</h3>
+            <div class="skill-block spotlight-card rv">
+              <h3><i class="fas fa-gamepad"></i> Game Engine &amp; 3D</h3>
               <div class="skill-tags">
-                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" class="skill-icon" alt="" />HTML</span>
-                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" class="skill-icon" alt="" />CSS</span>
-                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg" class="skill-icon" alt="" />SCSS</span>
-                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" class="skill-icon" alt="" />JavaScript</span>
-                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" class="skill-icon" alt="" />React</span>
-                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" class="skill-icon" alt="" />Firebase</span>
-              </div>
-            </div>
-
-            <div class="skill-block rv">
-              <h3><i class="fas fa-cube"></i> 3D &amp; Game Engine</h3>
-              <div class="skill-tags">
-                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg" class="skill-icon invert" alt="" />Unity</span>
-                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unrealengine/unrealengine-original.svg" class="skill-icon invert" alt="" />Unreal Engine</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg" class="skill-icon invert" alt="" />Unity 6 (C#)</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unrealengine/unrealengine-original.svg" class="skill-icon invert" alt="" />Unreal Engine 5 (C++)</span>
+                <span class="skill-tag"><i class="fas fa-cubes skill-icon fa-glyph" style="color:#d7ff3a"></i>Roblox Studio (Luau · Rojo)</span>
                 <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maya/maya-original.svg" class="skill-icon" alt="" />Maya</span>
                 <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/blender/blender-original.svg" class="skill-icon" alt="" />Blender</span>
                 <span class="skill-tag"><img src="asset/zbrush.png" class="skill-icon" alt="" />ZBrush</span>
@@ -478,52 +933,69 @@
               </div>
             </div>
 
-            <div class="skill-block rv">
-              <h3><i class="fas fa-palette"></i> Design</h3>
+            <div class="skill-block spotlight-card rv">
+              <h3><i class="fas fa-code"></i> Web &amp; Interactive</h3>
               <div class="skill-tags">
-                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg" class="skill-icon" alt="" />Photoshop</span>
-                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/illustrator/illustrator-plain.svg" class="skill-icon" alt="" />Illustrator</span>
-                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" class="skill-icon" alt="" />Figma</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" class="skill-icon" alt="" />TypeScript</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" class="skill-icon" alt="" />JavaScript</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" class="skill-icon" alt="" />React</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/threejs/threejs-original.svg" class="skill-icon invert" alt="" />Three.js</span>
+                <span class="skill-tag"><i class="fas fa-bolt skill-icon fa-glyph" style="color:#63e6be"></i>Phaser 3</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" class="skill-icon" alt="" />HTML / CSS / SCSS</span>
               </div>
             </div>
 
-            <div class="skill-block rv">
-              <h3><i class="fas fa-film"></i> Video</h3>
+            <div class="skill-block spotlight-card rv">
+              <h3><i class="fas fa-server"></i> Backend &amp; Publishing</h3>
               <div class="skill-tags">
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" class="skill-icon" alt="" />Firebase / Firestore</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" class="skill-icon" alt="" />Node.js · Socket.io</span>
+                <span class="skill-tag"><i class="fab fa-google-play skill-icon fa-glyph" style="color:#4ade80"></i>Google Play Console</span>
+                <span class="skill-tag"><i class="fab fa-steam skill-icon fa-glyph" style="color:#93c5fd"></i>Steamworks</span>
+                <span class="skill-tag"><i class="fas fa-cloud skill-icon fa-glyph" style="color:#f4f1ea"></i>Vercel · Azure</span>
+              </div>
+            </div>
+
+            <div class="skill-block spotlight-card rv">
+              <h3><i class="fas fa-wand-magic-sparkles"></i> AI Pipeline</h3>
+              <div class="skill-tags">
+                <span class="skill-tag"><i class="fas fa-asterisk skill-icon fa-glyph" style="color:#d97757"></i>Claude Code</span>
+                <span class="skill-tag"><img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" class="skill-icon invert" alt="" />Codex</span>
+                <span class="skill-tag"><i class="fas fa-robot skill-icon fa-glyph" style="color:#6ea8ff"></i>Antigravity</span>
+                <span class="skill-tag"><i class="fas fa-cube skill-icon fa-glyph" style="color:#c084fc"></i>Meshy AI</span>
+                <span class="skill-tag"><img src="asset/midjourney.png" class="skill-icon" alt="" />Midjourney</span>
+                <span class="skill-tag"><i class="fas fa-flask skill-icon fa-glyph" style="color:#ff7a6e"></i>Google Labs</span>
+              </div>
+            </div>
+
+            <div class="skill-block spotlight-card rv">
+              <h3><i class="fas fa-palette"></i> Design &amp; Video</h3>
+              <div class="skill-tags">
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" class="skill-icon" alt="" />Figma</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg" class="skill-icon" alt="" />Photoshop</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/illustrator/illustrator-plain.svg" class="skill-icon" alt="" />Illustrator</span>
                 <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/aftereffects/aftereffects-original.svg" class="skill-icon" alt="" />After Effects</span>
                 <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/premierepro/premierepro-original.svg" class="skill-icon" alt="" />Premiere Pro</span>
               </div>
             </div>
 
-            <div class="skill-block rv">
-              <h3><i class="fas fa-wand-magic-sparkles"></i> AI</h3>
-              <div class="skill-tags">
-                <span class="skill-tag"><img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" class="skill-icon invert" alt="" />Codex</span>
-                <span class="skill-tag"><i class="fas fa-asterisk skill-icon fa-glyph" style="color:#d97757"></i>Claude</span>
-                <span class="skill-tag"><i class="fas fa-robot skill-icon fa-glyph" style="color:#6ea8ff"></i>Antigravity</span>
-                <span class="skill-tag"><i class="fas fa-flask skill-icon fa-glyph" style="color:#ff7a6e"></i>Google Labs</span>
-                <span class="skill-tag"><img src="asset/midjourney.png" class="skill-icon" alt="" />Midjourney</span>
-                <span class="skill-tag"><i class="fas fa-cube skill-icon fa-glyph" style="color:#c084fc"></i>Mesh AI</span>
-              </div>
-            </div>
-
-            <div class="skill-block rv">
-              <h3><i class="fas fa-screwdriver-wrench"></i> Tools</h3>
+            <div class="skill-block spotlight-card rv">
+              <h3><i class="fas fa-screwdriver-wrench"></i> Workflow Tools</h3>
               <div class="skill-tags">
                 <span class="skill-tag"><img src="asset/github.jpg" class="skill-icon" alt="" />Git / GitHub</span>
-                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/slack/slack-original.svg" class="skill-icon" alt="" />Slack</span>
                 <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" class="skill-icon" alt="" />VS Code</span>
+                <span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/slack/slack-original.svg" class="skill-icon" alt="" />Slack</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- [07] Education -->
+      <!-- [06] Education -->
       <section id="educations" class="scene">
         <div class="wrap">
           <div class="scene-head rv">
-            <span class="idx mono">(07)</span>
+            <span class="idx mono">(06)</span>
             <h2 class="scene-title">Education <span class="serif">&amp; path</span></h2>
           </div>
 
@@ -538,7 +1010,7 @@
             <div class="edu-row rv">
               <span class="edu-date mono">2022.03 — 2027.02</span>
               <div>
-                <h3>인덕대학교 졸업</h3>
+                <h3>인덕대학교 졸업 예정</h3>
                 <p>게임&amp;VR콘텐츠 디자인학과</p>
               </div>
             </div>
@@ -563,19 +1035,47 @@
       <!-- Outro -->
       <footer id="contact" class="scene outro">
         <div class="wrap">
-          <p class="mono eyebrow">Let's build something together</p>
+          <p class="mono eyebrow">Let's build something unforgettable together</p>
           <a href="mailto:kdy20716@gmail.com" class="outro-mail">kdy20716<span class="serif">@gmail.com</span></a>
           <div class="outro-links">
             <a href="https://github.com/kdy20716" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
             <a href="https://play.google.com/store/apps/details?id=com.MallangGames.MallangBlast" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> Mallang Blast</a>
+            <a href="https://www.roblox.com/games/112202436911534" target="_blank" rel="noopener"><i class="fas fa-cubes"></i> Sky Dash</a>
+            <a href="https://www.roblox.com/games/136856742713632" target="_blank" rel="noopener"><i class="fas fa-fire"></i> OX Quiz Survival</a>
+            <a href="https://lumistella.vercel.app/" target="_blank" rel="noopener"><i class="fas fa-seedling"></i> Lumi Stella</a>
           </div>
           <p class="copyright mono">&copy; 2026 Kim Doyeon. All rights reserved.</p>
         </div>
       </footer>
     </main>
 
-    <!-- Game detail modal -->
-    <div id="portfolio-modal" class="modal">
+    <!-- Rich Project Inspector Modal -->
+    <div id="project-modal" class="modal project-modal" aria-hidden="true">
+      <div class="modal-backdrop"></div>
+      <div class="modal-box project-modal-box">
+        <button type="button" class="close-modal" aria-label="close">&times;</button>
+        <div class="pm-layout">
+          <div class="pm-gallery">
+            <div class="pm-main-img">
+              <img src="" alt="" id="pm-img" />
+              <span class="pm-caption mono" id="pm-caption"></span>
+            </div>
+            <div class="pm-thumbs" id="pm-thumbs"></div>
+          </div>
+          <div class="pm-info">
+            <div class="chips" id="pm-chips"></div>
+            <h3 class="pm-title" id="pm-title"></h3>
+            <p class="pm-sub" id="pm-sub"></p>
+            <p class="pm-desc" id="pm-desc"></p>
+            <div class="pm-sections" id="pm-sections"></div>
+            <div class="pm-actions" id="pm-actions"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Arcade Game detail modal -->
+    <div id="portfolio-modal" class="modal" aria-hidden="true">
       <div class="modal-backdrop"></div>
       <div class="modal-box">
         <span class="close-modal" aria-label="close">&times;</span>
@@ -586,8 +1086,28 @@
           <div class="modal-text-container">
             <h3 class="modal-title"></h3>
             <p class="modal-text"></p>
-            <a href="#" target="_blank" rel="noopener" class="modal-link btn btn-primary">플레이하기 <i class="fas fa-arrow-up-right-from-square"></i></a>
+            <a href="#" target="_blank" rel="noopener" class="modal-link btn btn-primary">
+              플레이하기 <i class="fas fa-arrow-up-right-from-square"></i>
+            </a>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Command Palette / Quick Jump (Ctrl+K) -->
+    <div id="cmd-palette" class="cmd-overlay" aria-hidden="true">
+      <div class="cmd-backdrop"></div>
+      <div class="cmd-dialog" role="dialog" aria-label="빠른 탐색">
+        <div class="cmd-input-row">
+          <i class="fas fa-magnifying-glass"></i>
+          <input type="text" id="cmd-input" placeholder="프로젝트, PDF, 섹션 검색... (예: 말랑, 로블록스, PDF, 언리얼)" autocomplete="off" />
+          <kbd>ESC</kbd>
+        </div>
+        <ul class="cmd-list" id="cmd-list"></ul>
+        <div class="cmd-foot mono">
+          <span>↑↓ 이동</span>
+          <span>Enter 실행</span>
+          <span>ESC 닫기</span>
         </div>
       </div>
     </div>

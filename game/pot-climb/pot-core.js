@@ -580,17 +580,18 @@
       queryNear(P.x - pad, P.y - pad, P.x + pad, P.y + pad);
 
       // Overdamped implicit motor parameters (M_pot = 1.0):
-      // zeta = 1.18 -> mathematically 0% bounce/overshoot on hang, rest, or landing!
-      const OMEGA_P = 24.0;
-      const ZETA_P = 1.18;
-      const kP = OMEGA_P * OMEGA_P;                 // 576
-      const cP = 2.0 * ZETA_P * OMEGA_P;            // 56.64
+      // Pure Box2D TargetJoint math (err + relVel, NO artificial mouse-vel spike)
+      // zeta = 1.08 -> mathematically 0% bounce/overshoot, AND faster flick ALWAYS jumps higher!
+      const OMEGA_P = 26.0;
+      const ZETA_P = 1.08;
+      const kP = OMEGA_P * OMEGA_P;                 // 676 (1.7px crisp weight feel)
+      const cP = 2.0 * ZETA_P * OMEGA_P;            // 56.16
       const dP = cP + sdt * kP;
       const invDenP = 1.0 / (1.0 + sdt * dP);
-      const MAX_ARM_FORCE = 4200;                   // ~3.65g human lever burst (crisp ~240px pogo!)
+      const MAX_ARM_FORCE = 4700;                   // ~4.05g human lever burst (crisp ~255px pogo!)
 
       // Crisp critically-damped free-air hammer tracking
-      const OMEGA_A = 50.0;
+      const OMEGA_A = 52.0;
       const ZETA_A = 1.02;
       const kA = OMEGA_A * OMEGA_A;
       const cA = 2.0 * ZETA_A * OMEGA_A;
@@ -628,10 +629,9 @@
           const nx = hit.nx, ny = hit.ny;
           const tx = -ny, ty = nx;
           const errN = errX * nx + errY * ny;
-          const mVn = mVx * nx + mVy * ny;
           const pVn = P.vx * nx + P.vy * ny;
-          // Implicit normal force exerted BY arm ON hammer (negative = pushing INTO surface!)
-          const fnOnH = (kP * errN + dP * (mVn + pVn)) * invDenP;
+          // Pure implicit Box2D motor normal force exerted BY arm ON hammer (negative = pushing INTO surface!)
+          const fnOnH = (kP * errN + dP * pVn) * invDenP;
 
           if (fnOnH < -2) {
             anchored = true;
@@ -644,9 +644,8 @@
 
             // Tangential motor force (along surface)
             const errT = errX * tx + errY * ty;
-            const mVt = mVx * tx + mVy * ty;
             const pVt = P.vx * tx + P.vy * ty;
-            const ftOnH = (kP * errT + dP * (mVt + pVt)) * invDenP;
+            const ftOnH = (kP * errT + dP * pVt) * invDenP;
 
             // Coulomb friction + pick-claw bite on non-ice top ledges
             const isTop = ny < -0.28;

@@ -231,7 +231,7 @@
    ========================================================= */
 const { C, MATS, ZONES, FALL_QUOTES, zoneAt, makeWorld, newState, makePhysics } = window.POT;
 const { W, H, POT_R, SHOULDER_OY, MIN_R, MAX_R, SUMMIT_Y, ALT_SCALE } = C;
-const SAVE_KEY = "kdy-potclimb-v3-save";
+const SAVE_KEY = "kdy-potclimb-v5-save";
 const META_KEY = "kdy-potclimb-v1-meta";
 const MAX_ALT_M = Math.round(-SUMMIT_Y / ALT_SCALE);
 
@@ -671,7 +671,7 @@ const hasSave = () => !!localStorage.getItem(SAVE_KEY);
 function saveGame() {
   if (state !== "play" && state !== "pause") return;
   localStorage.setItem(SAVE_KEY, JSON.stringify({
-    x: P.x, y: P.y, hx: P.hx, hy: P.hy, armX: P.armX, armY: P.armY,
+    x: P.x, y: P.y, hx: P.hx, hy: P.hy,
     playTime, falls: P.falls, maxAlt: P.maxAlt, visited: [...visitedZones],
   }));
   saveMeta();
@@ -1649,11 +1649,25 @@ function render() {
 
   if (state === "play" && mouseActive) {
     g.save();
-    g.strokeStyle = P.hooked ? "#ffd86b" : "rgba(255,248,230,0.72)";
-    g.lineWidth = P.hooked ? 2.0 : 1.3;
+    // Subtle clamped reach indicator when cursor extends beyond max shaft reach
+    const dM = Math.hypot(mouseRelX, mouseRelY);
+    if (dM > MAX_R + 6) {
+      const pScrX = P.x - camX, pScrY = P.y + SHOULDER_OY - camY;
+      const tx = pScrX + (mouseRelX / dM) * MAX_R;
+      const ty = pScrY + (mouseRelY / dM) * MAX_R;
+      g.strokeStyle = P.hooked ? "rgba(255,216,107,0.28)" : "rgba(255,248,230,0.18)";
+      g.lineWidth = 1;
+      g.setLineDash([3, 4]);
+      g.beginPath(); g.moveTo(tx, ty); g.lineTo(mouseScreenX, mouseScreenY); g.stroke();
+      g.setLineDash([]);
+      g.fillStyle = P.hooked ? "rgba(255,216,107,0.65)" : "rgba(255,248,230,0.45)";
+      g.beginPath(); g.arc(tx, ty, 2.5, 0, 7); g.fill();
+    }
+    g.strokeStyle = P.hooked ? "#ffd86b" : "rgba(255,248,230,0.78)";
+    g.lineWidth = P.hooked ? 2.1 : 1.35;
     g.beginPath(); g.arc(mouseScreenX, mouseScreenY, P.hooked ? 8.5 : 6.5, 0, 7); g.stroke();
-    g.fillStyle = P.hooked ? "#fff7d0" : "rgba(255,248,230,0.92)";
-    g.beginPath(); g.arc(mouseScreenX, mouseScreenY, 1.8, 0, 7); g.fill();
+    g.fillStyle = P.hooked ? "#fff7d0" : "rgba(255,248,230,0.95)";
+    g.beginPath(); g.arc(mouseScreenX, mouseScreenY, 1.9, 0, 7); g.fill();
     g.restore();
   }
 }
@@ -1664,9 +1678,9 @@ function render() {
 const fmt = (s) => { s = Math.floor(s); const m = Math.floor(s / 60); return (m >= 60 ? Math.floor(m / 60) + ":" : "") + String(m % 60).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
 
 function updateCamera(dt) {
-  const lookY = P.vy > 360 ? clamp((P.vy - 360) * 0.22, 0, 130) : -38;
+  const lookY = P.vy > 520 ? clamp((P.vy - 520) * 0.18, 0, 105) : 0;
   const targetX = P.x - W * 0.5, targetY = P.y - H * 0.58 + lookY;
-  const k = 1 - Math.exp(-dt * 6.5);
+  const k = 1 - Math.exp(-dt * 14.5);
   camX += (targetX - camX) * k;
   camY += (targetY - camY) * k;
 }
@@ -1709,7 +1723,7 @@ function startGame(cont) {
       P = newState(world);
       if (typeof s.x === "number" && s.x >= -110 && s.x <= 1420 && s.y <= 0 && s.y >= SUMMIT_Y - 300) {
         P.x = s.x; P.y = s.y; P.hx = s.hx; P.hy = s.hy; P.peakY = s.y;
-        if (s.armX !== undefined) { P.armX = s.armX; P.armY = s.armY; P.prevRelX = s.armX; P.prevRelY = s.armY; }
+        P.prevRelX = P.hx - P.x; P.prevRelY = P.hy - (P.y + SHOULDER_OY);
       }
       P.falls = s.falls || 0; P.maxAlt = s.maxAlt || 0;
       playTime = s.playTime || 0; visitedZones = new Set(s.visited || [0]);
@@ -1720,6 +1734,7 @@ function startGame(cont) {
     setTimeout(() => say(ZONES[0].quote, ZONES[0].en, 5200), 600);
   }
   camX = P.x - W * 0.5; camY = P.y - H * 0.58;
+  mouseRelX = P.prevRelX; mouseRelY = P.prevRelY; mouseActive = false;
   curZoneId = zoneAt(P.y).id;
   state = "play"; setOverlay(null); showBanner(zoneAt(P.y));
 }
@@ -1735,15 +1750,18 @@ function togglePause() {
 function toTitle() { saveGame(); state = "title"; refreshTitleMeta(); setOverlay("title"); }
 
 /* ---------- Input ---------- */
+const ANCHOR_X = W * 0.5, ANCHOR_Y = H * 0.58 + SHOULDER_OY;
 function updatePointer(clientX, clientY) {
   const rect = cv.getBoundingClientRect();
   const rx = ((clientX - rect.left) / rect.width) * W;
   const ry = ((clientY - rect.top) / rect.height) * H;
-  const pScreenX = P.x - camX, pScreenY = P.y + SHOULDER_OY - camY;
-  mouseRelX = (rx - pScreenX) * sens;
-  mouseRelY = (ry - pScreenY) * sens;
   mouseScreenX = rx; mouseScreenY = ry;
-  mouseActive = true;
+  if (state === "play") {
+    // Fixed screen-center origin matches tight camera -> 1:1 lever feel with ZERO camera-lag oscillation!
+    mouseRelX = (rx - ANCHOR_X) * sens;
+    mouseRelY = (ry - ANCHOR_Y) * sens;
+    mouseActive = true;
+  }
 }
 cv.addEventListener("pointermove", (e) => { updatePointer(e.clientX, e.clientY); });
 cv.addEventListener("pointerdown", (e) => { if (!AC || AC.state === "suspended") audio(); updatePointer(e.clientX, e.clientY); });

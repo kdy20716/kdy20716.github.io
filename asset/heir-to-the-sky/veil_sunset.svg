@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1238"/>
+      <stop offset="0.28" stop-color="#4a2257"/>
+      <stop offset="0.5" stop-color="#a4405f"/>
+      <stop offset="0.66" stop-color="#ec7655"/>
+      <stop offset="0.78" stop-color="#ffb46a"/>
+      <stop offset="0.86" stop-color="#ffd99a"/>
+      <stop offset="1" stop-color="#f08a5b"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6d8" stop-opacity="0.95"/>
+      <stop offset="0.25" stop-color="#ffd58a" stop-opacity="0.65"/>
+      <stop offset="0.6" stop-color="#ff9a5a" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ff7a50" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6a874"/>
+      <stop offset="0.5" stop-color="#b9566a"/>
+      <stop offset="1" stop-color="#4b2253"/>
+    </linearGradient>
+    <linearGradient id="rays" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffe2a8" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffe2a8" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#120a22"/>
+      <stop offset="0.85" stop-color="#1b0f2e"/>
+      <stop offset="1" stop-color="#ff9e62"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="softer" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- sky -->
+  <rect width="1600" height="900" fill="url(#sky)"/>
+
+  <!-- faint stars at the top of the dusk -->
+  <g fill="#fff3e0" opacity="0.7">
+    <circle cx="140" cy="60" r="1.6"/><circle cx="320" cy="110" r="1.2"/><circle cx="520" cy="44" r="1.4"/>
+    <circle cx="760" cy="90" r="1.1"/><circle cx="980" cy="36" r="1.5"/><circle cx="1180" cy="76" r="1.2"/>
+    <circle cx="1420" cy="52" r="1.6"/><circle cx="1530" cy="140" r="1.1"/><circle cx="60" cy="170" r="1.1"/>
+  </g>
+
+  <!-- god rays -->
+  <g opacity="0.55">
+    <polygon points="1060,560 300,0 520,0" fill="url(#rays)"/>
+    <polygon points="1060,560 760,0 900,0" fill="url(#rays)"/>
+    <polygon points="1060,560 1180,0 1320,0" fill="url(#rays)"/>
+    <polygon points="1060,560 1600,40 1600,220" fill="url(#rays)"/>
+  </g>
+
+  <!-- sun -->
+  <circle cx="1060" cy="560" r="330" fill="url(#sunGlow)"/>
+  <circle cx="1060" cy="560" r="92" fill="#fff1cc"/>
+
+  <!-- distant floating sky islands -->
+  <g fill="#6b3a67" opacity="0.55">
+    <path d="M250,300 C280,286 350,284 390,298 C372,320 352,352 330,372 C318,350 300,336 290,320 C276,318 262,312 250,300 Z"/>
+    <path d="M318,372 L322,404 L330,372 Z"/>
+    <path d="M1330,250 C1360,238 1420,236 1460,248 C1446,268 1428,292 1406,310 C1396,290 1380,276 1366,264 C1352,262 1340,258 1330,250 Z"/>
+    <path d="M1400,308 L1404,336 L1410,308 Z"/>
+  </g>
+  <g fill="#8b4868" opacity="0.5">
+    <path d="M760,400 C778,392 812,392 834,400 C824,414 812,430 800,440 C792,426 782,416 774,410 C768,408 764,405 760,400 Z"/>
+    <path d="M1240,430 C1254,424 1280,424 1296,430 C1288,442 1278,454 1270,462 C1264,450 1256,442 1250,438 Z"/>
+  </g>
+
+  <!-- sea of clouds -->
+  <rect y="640" width="1600" height="260" fill="url(#sea)"/>
+  <g filter="url(#softer)">
+    <ellipse cx="1060" cy="640" rx="520" ry="30" fill="#ffe4b0" opacity="0.85"/>
+  </g>
+  <g filter="url(#soft)">
+    <ellipse cx="200" cy="680" rx="320" ry="46" fill="#f2a07a" opacity="0.75"/>
+    <ellipse cx="760" cy="700" rx="360" ry="40" fill="#f6b282" opacity="0.7"/>
+    <ellipse cx="1300" cy="690" rx="380" ry="50" fill="#e98f74" opacity="0.7"/>
+    <ellipse cx="420" cy="780" rx="420" ry="60" fill="#c9667a" opacity="0.7"/>
+    <ellipse cx="1180" cy="800" rx="460" ry="64" fill="#b2577a" opacity="0.7"/>
+    <ellipse cx="800" cy="880" rx="700" ry="70" fill="#6d3062" opacity="0.8"/>
+  </g>
+  <!-- sun reflection on the clouds -->
+  <g filter="url(#soft)" fill="#fff0c8">
+    <rect x="1010" y="660" width="100" height="6" rx="3" opacity="0.8"/>
+    <rect x="990" y="690" width="140" height="5" rx="3" opacity="0.55"/>
+    <rect x="1020" y="722" width="80" height="4" rx="2" opacity="0.4"/>
+  </g>
+
+  <!-- birds -->
+  <g fill="none" stroke="#3a1c3e" stroke-width="2.4" stroke-linecap="round" opacity="0.75">
+    <path d="M880,330 q9,-8 18,0 q9,-8 18,0"/>
+    <path d="M930,300 q7,-6 14,0 q7,-6 14,0"/>
+    <path d="M846,296 q6,-5 12,0 q6,-5 12,0"/>
+  </g>
+
+  <!-- foreground cliff (silhouette) -->
+  <path fill="#140b24" d="M0,900 L0,640 C60,628 120,646 190,632 C260,620 320,650 390,640 C450,632 510,646 560,652 L612,660 C624,664 630,672 626,684 C616,700 606,712 604,734 C600,760 588,784 586,812 L590,900 Z"/>
+  <path fill="#1d1131" d="M0,900 L0,700 C90,690 170,716 260,704 C340,694 420,720 500,716 L540,900 Z" opacity="0.9"/>
+  <!-- rim light on the cliff edge -->
+  <path d="M470,640 C510,646 540,650 560,652 L612,660 C624,664 630,672 626,684" fill="none" stroke="#ff9c60" stroke-width="3" opacity="0.7" filter="url(#glow)"/>
+  <!-- grass tufts on the edge -->
+  <g fill="#140b24">
+    <path d="M420,642 l4,-16 l3,16 z"/><path d="M432,644 l3,-11 l3,11 z"/><path d="M596,658 l3,-12 l4,12 z"/>
+    <path d="M330,644 l4,-14 l3,14 z"/><path d="M220,632 l3,-12 l3,12 z"/>
+  </g>
+
+  <!-- the heir: a cloaked figure standing on the edge, looking at the sunset -->
+  <g transform="translate(548,0)">
+    <!-- scarf tails streaming back in the wind -->
+    <path fill="#140b24" d="M10,505 C-20,498 -58,488 -104,500 C-84,506 -60,510 -40,516 C-66,522 -88,534 -110,548 C-72,540 -36,530 4,520 Z"/>
+    <!-- cloak billowing back -->
+    <path fill="#140b24" d="M4,510 C-14,540 -38,590 -62,622 L-40,616 L-50,644 L-18,622 L-22,650 L6,600 L14,560 Z"/>
+    <!-- legs -->
+    <path fill="#140b24" d="M8,580 L4,652 L13,652 L18,598 L24,652 L33,652 L30,580 Z"/>
+    <!-- boots -->
+    <path fill="#140b24" d="M2,648 L16,648 L18,656 L0,656 Z"/>
+    <path fill="#140b24" d="M22,648 L36,648 L40,656 L20,656 Z"/>
+    <!-- torso -->
+    <path fill="#140b24" d="M6,512 C14,506 30,506 36,514 L34,584 L6,584 Z"/>
+    <!-- folded glider on the back -->
+    <rect x="-2" y="514" width="12" height="46" rx="5" fill="#140b24"/>
+    <!-- arm toward the sun -->
+    <path fill="#140b24" d="M32,518 C40,532 44,552 46,570 L40,572 C36,556 32,540 28,528 Z"/>
+    <!-- head and hair -->
+    <circle cx="22" cy="492" r="15" fill="#140b24"/>
+    <path fill="#140b24" d="M8,486 C2,480 -6,482 -12,488 C-4,490 2,492 8,494 Z"/>
+    <!-- warm rim light on the side facing the sun -->
+    <path d="M36,486 C38,494 36,502 32,506 M36,516 L35,582 M44,560 L46,570 M30,600 L33,650" fill="none" stroke="#ffb173" stroke-width="2" stroke-linecap="round" opacity="0.85" filter="url(#glow)"/>
+  </g>
+</svg>

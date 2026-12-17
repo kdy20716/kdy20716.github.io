@@ -35,15 +35,15 @@
 - **Global** 4개국어(한·영·일·중) 지원
 - 🔗 [Google Play](https://play.google.com/store/apps/details?id=com.MallangGames.MallangBlast) · [WebGL 플레이](https://kdy20716.github.io/mallang-blast/) · [발표자료 PDF](asset/mallang/Mallang_Blast_Presentation.pdf)
 
-### ☁️ 천공의 계승자 (Skybound: Heirs of the Sky) — 2027 여름 출시 예정
-<img src="asset/heir-to-the-sky/high_tower.png" alt="Skybound: Heirs of the Sky" width="640">
+### 🌟 루미 스텔라: 별빛의 씨앗 (Lumi Stella) — 검은망고 출시
+<img src="asset/lumi-stella/00_preview.jpg" alt="Lumi Stella: Seeds of Starlight" width="640">
 
-광활한 오픈 어드벤처 감성에 수직 등반의 긴장감을 결합한 3인칭 액션 어드벤처입니다. 지상 초원에서 하늘 끝 10,000m 정상까지 패러세일과 고도별 해금 기술 4종으로 오릅니다. Steamworks 개설을 마쳤고 개발 과정을 순차적으로 공개하고 있습니다.
+몬스터 수집·턴제 배틀 RPG에 농사·채집·채광·낚시·요리·제작 생활을 결합한 2.5D 픽셀 힐링 멀티플레이 웹 게임입니다. 설치 없이 PC·모바일 브라우저에서 무료로 즐기고, 구글 로그인 클라우드 저장으로 기기를 오가며 이어 할 수 있습니다. **2026년 12월 서비스 마켓 [검은망고](https://www.mangomarket.ai.kr/service/lumi-stella)와 협업해 정식 등록·출시했습니다.**
 
-- **Engine** Unreal Engine 5.8 · C++ 10,500+줄(33파일) · Python 자동화 15종
-- **Design** 500m 바람 대시 · 1km 차징 점프 · 2km 바람 로프 · 3km 천공 대포 · 바이옴 10개
-- **Visual** Lumen · Nanite · Megascans 실사 배경 + Custom Stencil 툰 캐릭터
-- 🔗 [GitHub](https://github.com/kdy20716/Heir_to_the_Sky)
+- **Tech** TypeScript 43K+줄(110파일) · Vite · Phaser 3 + Three.js · Node.js/Socket.io 권한 서버 · Firebase
+- **Design** 18개 마을 · 맵 178개 · 체육관 8곳 기믹 퍼즐 · 루미 122종 · 생활 도감 90종
+- **Content** 캐릭터 일러스트 247명 · 오리지널 BGM 28곡 · 공식 트레일러 V3 · 스토리 모드 & 실시간 멀티플레이
+- 🔗 [검은망고에서 보기](https://www.mangomarket.ai.kr/service/lumi-stella) · [무료로 플레이](https://lumistella.vercel.app/) · [포트폴리오 PDF](asset/lumi-stella/Lumi-Stella-Portfolio.pdf)
 
 ### 🏃 Sky Dash — Roblox Live
 <img src="asset/skydash/hero.jpg" alt="Sky Dash" width="640">
@@ -63,16 +63,6 @@
 - **Design** 1,156문항 · 패자부활 · 칭호 25종 · 6개국어 개인 전광판
 - 🔗 [Roblox에서 플레이](https://www.roblox.com/games/136856742713632) · [포트폴리오 PDF](asset/ox-game/OX_Quiz_Survival_Portfolio.pdf)
 
-### 🌟 루미 스텔라: 별빛의 씨앗 (Lumi Stella) — 검은망고 출시
-<img src="asset/lumi-stella/00_preview.jpg" alt="Lumi Stella: Seeds of Starlight" width="640">
-
-몬스터 수집·턴제 배틀 RPG에 농사·채집·채광·낚시·요리·제작 생활을 결합한 2.5D 픽셀 힐링 멀티플레이 웹 게임입니다. 설치 없이 PC·모바일 브라우저에서 무료로 즐기고, 구글 로그인 클라우드 저장으로 기기를 오가며 이어 할 수 있습니다. **2026년 12월 서비스 마켓 [검은망고](https://www.mangomarket.ai.kr/service/lumi-stella)와 협업해 정식 등록·출시했습니다.**
-
-- **Tech** TypeScript 43K+줄(110파일) · Vite · Phaser 3 + Three.js · Node.js/Socket.io 권한 서버 · Firebase
-- **Design** 18개 마을 · 맵 178개 · 체육관 8곳 기믹 퍼즐 · 루미 122종 · 생활 도감 90종
-- **Content** 캐릭터 일러스트 247명 · 오리지널 BGM 28곡 · 공식 트레일러 V3 · 스토리 모드 & 실시간 멀티플레이
-- 🔗 [검은망고에서 보기](https://www.mangomarket.ai.kr/service/lumi-stella) · [무료로 플레이](https://lumistella.vercel.app/) · [포트폴리오 PDF](asset/lumi-stella/Lumi-Stella-Portfolio.pdf)
-
 ### 🗳️ 픽픽 (PickPick) — 1 vs 1 이미지 투표 커뮤니티
 <img src="asset/pickpick/pickpick_banner.png" alt="PickPick" width="640">
 
@@ -80,6 +70,13 @@
 
 - 1 vs 1 이미지 투표 · 누구나 주제 생성 · 실시간 인기 랭킹
 - 🔗 [서비스 바로가기](https://pickpick.dev/) · [기획서 PDF](asset/pickpick/픽픽.pdf)
+
+### ☁️ 천공의 계승자 (Skybound: Heirs of the Sky) — 베일에 싸인 개발작
+<img src="asset/heir-to-the-sky/veil_sunset.svg" alt="노을을 바라보는 천공의 계승자 실루엣" width="640">
+
+노을 너머, 하늘 끝 10,000m를 향해 오르는 한 계승자의 이야기. 아직 개발 단계에 있는 Unreal Engine 5 3인칭 액션 어드벤처로, 자세한 모습은 베일에 싸여 있습니다.
+
+- **Steamworks 개설 완료** · 개발 과정을 순차 공개 예정 · **2027년 여름 출시 목표**
 
 ---
 

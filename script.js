@@ -221,10 +221,11 @@ document.addEventListener("DOMContentLoaded", () => {
   // --- 8. Sequential Multi-Video Background Playlist -----------------------
   // 재생 순서: 루미 스텔라 → 말랑블라스트 → 웹 게임 → 처음부터 반복.
   // 나중에 각 게임 영상을 촬영해 아래 경로에 넣은 뒤 enabled: true 로 바꾸면 순서대로 자동 재생됩니다.
+  // start: 영상 파일은 그대로 두고, 지정한 초부터 재생합니다.
   const BG_VIDEO_PLAYLIST = [
-    { src: "asset/bg-videos/00_lumistella.mp4", label: "Lumi Stella", enabled: true },
+    { src: "asset/bg-videos/00_lumistella.mp4", label: "Lumi Stella", enabled: true, start: 4 },
     { src: "asset/bg-videos/01_mallang.mp4", label: "Mallang Blast", enabled: true },
-    { src: "asset/bg-videos/02_unreal.mp4", label: "Heir to the Sky (UE5)", enabled: false },
+    { src: "asset/bg-videos/02_unreal.mp4", label: "Unreal Project", enabled: false },
     { src: "asset/bg-videos/03_roblox.mp4", label: "Roblox Games", enabled: false },
     { src: "asset/포트폴리오.mp4", label: "Web Games", enabled: true },
   ];
@@ -239,23 +240,33 @@ document.addEventListener("DOMContentLoaded", () => {
     let back = vidB;
     let isSwitching = false;
 
-    const loadInto = (el, src) => {
+    // 시작 시점이 있으면 메타데이터 로드 직후 그 위치로 이동합니다.
+    const applyStart = (el, start) => {
+      if (!start) return;
+      const seek = () => {
+        if (el.currentTime < start) el.currentTime = start;
+      };
+      if (el.readyState >= 1) seek();
+      else el.addEventListener("loadedmetadata", seek, { once: true });
+    };
+
+    const loadInto = (el, track) => {
       el.innerHTML = "";
-      el.src = src;
+      el.src = track.src;
       el.load();
+      applyStart(el, track.start);
     };
 
     const advanceVideo = () => {
       if (isSwitching) return;
       if (activePlaylist.length === 1) {
-        front.currentTime = 0;
+        front.currentTime = activePlaylist[0].start || 0;
         front.play().catch(() => {});
         return;
       }
       isSwitching = true;
       currentTrack = (currentTrack + 1) % activePlaylist.length;
-      const nextSrc = activePlaylist[currentTrack].src;
-      loadInto(back, nextSrc);
+      loadInto(back, activePlaylist[currentTrack]);
 
       const finishSwap = () => {
         back.play().catch(() => {});
@@ -294,7 +305,8 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    // Ensure initial track plays cleanly
+    // Ensure initial track plays cleanly (첫 영상도 시작 시점 적용)
+    applyStart(front, activePlaylist[0].start);
     front.play().catch(() => {});
   }
 
@@ -302,40 +314,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // --- 9. Rich Project Inspector Modal -------------------------------------
   const PROJECT_DETAILS = {
-    "heir-to-the-sky": {
-      title: "천공의 계승자",
-      sub: "Skybound: Heirs of the Sky · Unreal Engine 5.8 · Steamworks",
-      chips: [
-        { text: "제작중 · In Development", cls: "chip-steam" },
-        { text: "Steamworks 개설", cls: "chip-steam" },
-        { text: "2027 여름 정식 출시 예정", cls: "chip-accent" },
-      ],
-      desc: "젤다의 전설 특유의 광활한 어드벤처 감성과 온리업(Only Up) 스타일의 수직 등반을 결합한 3인칭 액션 어드벤처입니다. 패러세일 하나로 지상 초원에서 하늘 끝 10,000m 왕좌까지 오르며, 현재 Steamworks 개설을 완료해 개발 과정을 유저들과 소통하며 순차 공개할 예정입니다.",
-      images: [
-        { src: "asset/heir-to-the-sky/high_tower.png", cap: "10,000m 수직 하늘섬 등반 타워" },
-        { src: "asset/heir-to-the-sky/high_vista.png", cap: "절차 생성 발판 & 광활한 초원 원경" },
-        { src: "asset/heir-to-the-sky/vista_air.jpg", cap: "260km 지형 반경 & 성층권 상승 경로" },
-        { src: "asset/heir-to-the-sky/vista_ground.jpg", cap: "지상 초원에서 올려다본 첫 하늘섬" },
-        { src: "asset/heir-to-the-sky/title.jpg", cap: "천공의 계승자 타이틀 화면 (난이도 · 이어하기)" },
-      ],
-      sections: [
-        {
-          title: "GAME DESIGN · 4종 고도별 해금 기술",
-          body: "500m 바람 대시(4m 돌진) · 1,000m 차징 점프(최대 13m) · 2,000m 바람 로프(50m 3회) · 3,000m 천공 대포(최대 60m). 아이템 대신 고도마다 새 기술을 해금하고, 바로 이어지는 '시험의 길'과 1km마다 변화하는 10개 하늘 바이옴을 돌파합니다.",
-        },
-        {
-          title: "TECH STACK · UNREAL ENGINE 5.8",
-          body: "C++ 약 10,500줄(33개 파일) + Python 15개 자동화 스크립트. 시드 기반 ASkyboundLevelGenerator로 12,000 발판을 2초 내 생성하며, Megascans·Lumen·Nanite 사실적 배경 위에 Custom Stencil 툰 캐릭터를 결합했습니다.",
-        },
-        {
-          title: "RELEASE PLAN · STEAMWORKS",
-          body: "Steamworks 파트너 등록 및 페이지 개설을 마쳤으며, 미완성 개발 단계부터 유저 피드백과 데모 빌드를 순차 공개하며 함께 완성해 2027년 여름 정식 출시를 목표로 하고 있습니다.",
-        },
-      ],
-      actions: [
-        { label: "GitHub 저장소", href: "https://github.com/kdy20716/Heir_to_the_Sky", icon: "fab fa-github", primary: true },
-      ],
-    },
     skydash: {
       title: "Sky Dash",
       sub: "Roblox 공개 출시 · 1인 10일 풀사이클 개발",

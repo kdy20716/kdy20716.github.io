@@ -56,7 +56,7 @@
     <!-- Fixed background video playlist (sequential crossfade) -->
     <div id="bg-video-container" aria-hidden="true">
       <video autoplay muted playsinline preload="auto" id="bg-video-a" class="bg-video active">
-        <source src="asset/bg-videos/01_mallang.mp4" type="video/mp4" />
+        <source src="asset/bg-videos/00_lumistella.mp4" type="video/mp4" />
       </video>
       <video muted playsinline preload="none" id="bg-video-b" class="bg-video"></video>
       <div class="bg-dim"></div>
@@ -126,7 +126,7 @@
           </p>
           <p class="hero-sub">
             모바일(Unity) · PC(Unreal Engine 5) · Roblox · 인터랙티브 웹까지 직접 기획하고 출시합니다.<br />
-            <b>Google Play 정식 출시작(v1.2.9)</b>과 <b>Roblox 라이브 2종</b>, 그리고
+            <b>Google Play 정식 출시작(v1.2.9)</b>, <b>Roblox 라이브 2종</b>, <b>검은망고 출시 웹 RPG</b>, 그리고
             <b>Steamworks 2027 여름 출시 예정작</b>을 개발하고 있습니다.
           </p>
 
@@ -567,11 +567,14 @@
                 <div class="window spotlight-card">
                   <div class="window-bar">
                     <i></i><i></i><i></i>
-                    <span class="mono stage-url">lumistella.vercel.app · starlight farm</span>
-                    <span class="stage-badge stage-badge-teal mono">제작중 · WIP</span>
+                    <span class="mono stage-url">lumistella.vercel.app · seeds of starlight</span>
+                    <span class="stage-badge mono">검은망고 출시 · LIVE</span>
                   </div>
 
-                  <div class="stage-view stage-landscape active" data-stage="farm">
+                  <div class="stage-view stage-landscape active" data-stage="key">
+                    <img src="asset/lumi-stella/00_preview.jpg" alt="루미 스텔라: 별빛의 씨앗 대표 키아트" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="stage-view stage-landscape" data-stage="farm">
                     <img src="asset/lumi-stella/02_starlight_farm.png" alt="루미 스텔라 별빛 농장" loading="lazy" decoding="async" />
                   </div>
                   <div class="stage-view stage-landscape" data-stage="diorama">
@@ -586,7 +589,10 @@
                 </div>
 
                 <div class="stage-tabs" role="tablist" aria-label="루미 스텔라 스크린샷 전환">
-                  <button type="button" class="stage-tab active" data-target="farm" data-label="lumistella.vercel.app · starlight farm">
+                  <button type="button" class="stage-tab active" data-target="key" data-label="lumistella.vercel.app · seeds of starlight">
+                    <i class="fas fa-star"></i> 대표 키아트
+                  </button>
+                  <button type="button" class="stage-tab" data-target="farm" data-label="lumistella.vercel.app · starlight farm">
                     <i class="fas fa-seedling"></i> 별빛 농장
                   </button>
                   <button type="button" class="stage-tab" data-target="diorama" data-label="lumi-stella · 3d diorama town">
@@ -603,28 +609,33 @@
 
               <div class="feature-info rv">
                 <div class="chips">
-                  <span class="chip chip-steam"><i class="fas fa-seedling"></i> Web RPG · 제작중</span>
-                  <span class="chip">Phaser 3 + Three.js</span>
-                  <span class="chip">Socket.io 멀티</span>
+                  <span class="chip chip-steam"><i class="fas fa-seedling"></i> 검은망고 정식 등록</span>
+                  <span class="chip">무료 · PC/모바일 브라우저</span>
+                  <span class="chip">Socket.io 실시간 멀티</span>
                 </div>
-                <h3 class="feature-name">루미 스텔라<small>Lumi Stella &mdash; 포켓몬 × 스타듀밸리 웹 게임</small></h3>
+                <h3 class="feature-name">루미 스텔라: 별빛의 씨앗<small>Lumi Stella: Seeds of Starlight &mdash; 몬스터 수집 × 농장 생활 웹 RPG</small></h3>
                 <p class="feature-desc">
-                  포켓몬 스타일의 몬스터 수집·턴제 배틀 RPG에 스타듀밸리 스타일의 자급자족 농장·채집·제작을 결합한
-                  2.5D/3D 디오라마 멀티플레이 웹 게임입니다. 내 밭과 17개 마을에서 회복약·포획볼을 직접 만들어 모험합니다.
+                  몬스터 수집·턴제 배틀 RPG에 농사·채집·채광·낚시·요리·제작 생활을 결합한
+                  2.5D 픽셀 힐링 멀티플레이 웹 게임입니다. 설치 없이 PC·모바일 브라우저에서 무료로 플레이하고,
+                  구글 로그인 클라우드 저장으로 기기를 오가며 이어 할 수 있습니다.
+                  2026년 12월 서비스 마켓 <b>검은망고</b>와 협업해 정식 등록·출시했습니다.
                 </p>
 
                 <dl class="spec">
-                  <div><dt class="mono">Design</dt><dd>자급자족 RPG 루프 · 178개 맵 · 8대 체육관 기믹 퍼즐 · 루미 122종 · 생활 도감 90종</dd></div>
-                  <div><dt class="mono">Skills</dt><dd>TypeScript(27.5K+줄) · Vite · Phaser 3 + Three.js · Node.js/Socket.io · Firebase · PayPal v2</dd></div>
-                  <div><dt class="mono">Pipeline</dt><dd>싱글/멀티 단일 로직 추상화 · 코드 생성 픽셀아트 · WebAudio 28곡 합성 · 별빛 교도소 안티치트</dd></div>
+                  <div><dt class="mono">Design</dt><dd>자급자족 RPG 루프 · 18개 마을 · 178개 맵 · 8대 체육관 기믹 퍼즐 · 루미 122종 · 생활 도감 90종</dd></div>
+                  <div><dt class="mono">Skills</dt><dd>TypeScript 43K+줄(110파일) · Vite · Phaser 3 + Three.js · Node.js/Socket.io · Firebase</dd></div>
+                  <div><dt class="mono">Content</dt><dd>캐릭터 일러스트 247명 · 오리지널 BGM 28곡 · 공식 트레일러 V3 · 스토리 모드 &amp; 실시간 멀티</dd></div>
                 </dl>
 
                 <div class="actions">
-                  <a href="asset/lumi-stella/Lumi-Stella-Portfolio.pdf" target="_blank" rel="noopener" class="btn btn-primary magnetic">
-                    <i class="fas fa-file-pdf"></i> 포트폴리오 PDF
+                  <a href="https://www.mangomarket.ai.kr/service/lumi-stella" target="_blank" rel="noopener" class="btn btn-primary magnetic">
+                    검은망고에서 보기 <i class="fas fa-arrow-up-right-from-square"></i>
                   </a>
                   <a href="https://lumistella.vercel.app/" target="_blank" rel="noopener" class="btn btn-outline-accent magnetic">
-                    웹 데모 플레이 <i class="fas fa-arrow-up-right-from-square"></i>
+                    무료로 플레이 <i class="fas fa-arrow-up-right-from-square"></i>
+                  </a>
+                  <a href="asset/lumi-stella/Lumi-Stella-Portfolio.pdf" target="_blank" rel="noopener" class="btn btn-ghost magnetic">
+                    <i class="fas fa-file-pdf"></i> 포트폴리오 PDF
                   </a>
                   <button type="button" class="btn btn-ghost magnetic open-project-modal" data-project-id="lumi-stella">
                     상세 보기

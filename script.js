@@ -219,12 +219,13 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // --- 8. Sequential Multi-Video Background Playlist -----------------------
+  // 재생 순서: 루미 스텔라 → 말랑블라스트 → 웹 게임 → 처음부터 반복.
   // 나중에 각 게임 영상을 촬영해 아래 경로에 넣은 뒤 enabled: true 로 바꾸면 순서대로 자동 재생됩니다.
   const BG_VIDEO_PLAYLIST = [
+    { src: "asset/bg-videos/00_lumistella.mp4", label: "Lumi Stella", enabled: true },
     { src: "asset/bg-videos/01_mallang.mp4", label: "Mallang Blast", enabled: true },
     { src: "asset/bg-videos/02_unreal.mp4", label: "Heir to the Sky (UE5)", enabled: false },
     { src: "asset/bg-videos/03_roblox.mp4", label: "Roblox Games", enabled: false },
-    { src: "asset/bg-videos/04_lumistella.mp4", label: "Lumi Stella", enabled: false },
     { src: "asset/포트폴리오.mp4", label: "Web Games", enabled: true },
   ];
 
@@ -397,14 +398,15 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     "lumi-stella": {
       title: "루미 스텔라: 별빛의 씨앗",
-      sub: "Lumi Stella · 포켓몬 × 스타듀밸리 2.5D/3D 웹 게임 (제작중)",
+      sub: "Lumi Stella: Seeds of Starlight · 2.5D 픽셀 힐링 멀티플레이 웹 RPG",
       chips: [
-        { text: "제작중 · In Development", cls: "chip-steam" },
-        { text: "Phaser 3 + Three.js", cls: "chip-accent" },
-        { text: "178개 맵 · 122종 루미", cls: "" },
+        { text: "검은망고 정식 등록 · 2026.12", cls: "chip-steam" },
+        { text: "무료 · PC/모바일 브라우저", cls: "chip-accent" },
+        { text: "18개 마을 · 178개 맵 · 루미 122종", cls: "" },
       ],
-      desc: "몬스터 수집·턴제 배틀 RPG에 자급자족 농장·채집·제작 생활 시뮬레이션을 결합한 2.5D/3D 디오라마 멀티플레이 웹 게임입니다.",
+      desc: "몬스터 수집·턴제 배틀 RPG에 농사·채집·채광·낚시·요리·제작 생활을 결합한 2.5D 픽셀 힐링 멀티플레이 웹 게임입니다. 설치 없이 브라우저에서 무료로 즐기고, 구글 로그인 클라우드 저장으로 PC와 모바일을 오가며 이어 할 수 있습니다. 2026년 12월 서비스 마켓 검은망고와 협업해 정식 등록·출시했습니다.",
       images: [
+        { src: "asset/lumi-stella/00_preview.jpg", cap: "루미 스텔라: 별빛의 씨앗 — 대표 키아트" },
         { src: "asset/lumi-stella/02_starlight_farm.png", cap: "별빛 농장 — 스타듀밸리형 자급자족 개인 공간" },
         { src: "asset/lumi-stella/03_diorama_town.png", cap: "Phaser 3 + Three.js 2.5D/3D 디오라마 마을" },
         { src: "asset/lumi-stella/09_legendary_battle.png", cap: "전설의 루미 '별무리' 턴제 배틀 연출" },
@@ -417,12 +419,17 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         {
           title: "TECH STACK · FULL-STACK PROCEDURAL WEB",
-          body: "TypeScript 27,500+줄(75모듈) · Phaser 3 + Three.js 하이브리드 렌더링 · Node.js/Socket.io 권한 서버(싱글·멀티 Authority 추상화) · Firebase · PayPal Orders v2 · 코드 생성 픽셀아트 & WebAudio 28곡 합성 · 별빛 교도소 안티치트.",
+          body: "TypeScript 43,000+줄(110파일) · Phaser 3 + Three.js 하이브리드 렌더링 · Node.js/Socket.io 권한 서버(싱글·멀티 Authority 추상화) · Firebase 클라우드 저장 · 서버 절전 모드 & Firestore 폴백 · 별빛 교도소 안티치트.",
+        },
+        {
+          title: "CONTENT · 오리지널 IP & 출시",
+          body: "캐릭터 247명 전원 일러스트 · 오리지널 BGM 28곡 · 공식 트레일러 V3 제작 · 스토리 모드와 실시간 멀티플레이(채팅·감정표현·농장 초대) · 2026년 12월 검은망고 서비스 마켓 정식 등록.",
         },
       ],
       actions: [
-        { label: "포트폴리오 PDF 보기", href: "asset/lumi-stella/Lumi-Stella-Portfolio.pdf", icon: "fas fa-file-pdf", primary: true },
-        { label: "웹 데모 플레이", href: "https://lumistella.vercel.app/", icon: "fas fa-arrow-up-right-from-square" },
+        { label: "검은망고에서 보기", href: "https://www.mangomarket.ai.kr/service/lumi-stella", icon: "fas fa-arrow-up-right-from-square", primary: true },
+        { label: "무료로 플레이", href: "https://lumistella.vercel.app/", icon: "fas fa-arrow-up-right-from-square" },
+        { label: "포트폴리오 PDF 보기", href: "asset/lumi-stella/Lumi-Stella-Portfolio.pdf", icon: "fas fa-file-pdf" },
         { label: "GitHub", href: "https://github.com/kdy20716/Lumi-Stella", icon: "fab fa-github" },
       ],
     },
@@ -615,7 +622,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { title: "Sky Dash (스카이 대시) — PDF", sub: "Roblox 러닝 성장 시뮬레이터", badge: "PDF", icon: "fas fa-file-pdf", keywords: "로블록스 roblox sky dash 스카이대시 pdf", run: () => window.open("asset/skydash/SkyDash_Portfolio.pdf", "_blank", "noopener") },
     { title: "OX Quiz Survival (지옥의 100인 OX) — Roblox 플레이", sub: "Roblox 공개 출시 v23 바로 플레이", badge: "Play", icon: "fas fa-play", keywords: "로블록스 roblox ox 퀴즈 서바이벌 플레이", run: () => window.open("https://www.roblox.com/games/136856742713632", "_blank", "noopener") },
     { title: "OX Quiz Survival (지옥의 100인 OX) — PDF", sub: "Roblox 100인 서바이벌 퀴즈", badge: "PDF", icon: "fas fa-file-pdf", keywords: "로블록스 roblox ox 퀴즈 서바이벌 pdf", run: () => window.open("asset/ox-game/OX_Quiz_Survival_Portfolio.pdf", "_blank", "noopener") },
-    { title: "루미 스텔라 (Lumi Stella) — PDF", sub: "포켓몬 × 스타듀밸리 웹 RPG (제작중)", badge: "PDF", icon: "fas fa-file-pdf", keywords: "루미 스텔라 스타듀밸리 포켓몬 웹게임 pdf", run: () => window.open("asset/lumi-stella/Lumi-Stella-Portfolio.pdf", "_blank", "noopener") },
+    { title: "루미 스텔라 (Lumi Stella) — PDF", sub: "몬스터 수집 × 농장 생활 웹 RPG (검은망고 출시)", badge: "PDF", icon: "fas fa-file-pdf", keywords: "루미 스텔라 스타듀밸리 포켓몬 웹게임 검은망고 pdf", run: () => window.open("asset/lumi-stella/Lumi-Stella-Portfolio.pdf", "_blank", "noopener") },
     { title: "픽픽 (PickPick) — 기획서 PDF", sub: "1 vs 1 이미지 투표 웹 서비스", badge: "PDF", icon: "fas fa-file-pdf", keywords: "픽픽 pickpick 투표 웹서비스 pdf", run: () => window.open("asset/pickpick/픽픽.pdf", "_blank", "noopener") },
     { title: "Web Arcade (HTML5 미니게임 8종)", sub: "수박게임 · 테트리스 · 점프킹 등", badge: "Section", icon: "fas fa-gamepad", keywords: "아케이드 웹게임 수박 테트리스 점프킹", run: () => scrollToSection("#web-games") },
     { title: "Skills & Tools", sub: "Unity · UE5 · Roblox · Web · AI", badge: "Section", icon: "fas fa-code", keywords: "스킬 기술 스택 tools", run: () => scrollToSection("#skills") },

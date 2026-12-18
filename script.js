@@ -407,10 +407,11 @@ document.addEventListener("DOMContentLoaded", () => {
       desc: "몬스터 수집·턴제 배틀 RPG에 농사·채집·채광·낚시·요리·제작 생활을 결합한 2.5D 픽셀 힐링 멀티플레이 웹 게임입니다. 설치 없이 브라우저에서 무료로 즐기고, 구글 로그인 클라우드 저장으로 PC와 모바일을 오가며 이어 할 수 있습니다. 2026년 12월 서비스 마켓 검은망고와 협업해 정식 등록·출시했습니다.",
       images: [
         { src: "asset/lumi-stella/00_preview.jpg", cap: "루미 스텔라: 별빛의 씨앗 — 대표 키아트" },
-        { src: "asset/lumi-stella/02_starlight_farm.png", cap: "별빛 농장 — 스타듀밸리형 자급자족 개인 공간" },
-        { src: "asset/lumi-stella/03_diorama_town.png", cap: "Phaser 3 + Three.js 2.5D/3D 디오라마 마을" },
-        { src: "asset/lumi-stella/09_legendary_battle.png", cap: "전설의 루미 '별무리' 턴제 배틀 연출" },
-        { src: "asset/lumi-stella/01_title_screen.png", cap: "멀티플레이 & 스토리 모드 타이틀 화면" },
+        { src: "asset/lumi-stella/02_starlight_farm.png?v=2612", cap: "별빛 농장 — 스타듀밸리형 자급자족 개인 공간" },
+        { src: "asset/lumi-stella/03_diorama_town.png?v=2612", cap: "Phaser 3 + Three.js 2.5D/3D 디오라마 마을" },
+        { src: "asset/lumi-stella/09_legendary_battle.png?v=2612", cap: "전설의 루미 '별무리' 턴제 배틀 연출" },
+        { src: "asset/lumi-stella/09b_legendary_encounter.png", cap: "전설의 루미 '별무리' 조우 연출" },
+        { src: "asset/lumi-stella/01_title_screen.png?v=2612", cap: "멀티플레이 & 스토리 모드 타이틀 화면" },
       ],
       sections: [
         {

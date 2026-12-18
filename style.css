@@ -352,7 +352,8 @@ code {
 .stage-view.active { display: flex; }
 @keyframes fadeStage { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: none; } }
 
-.stage-landscape img { width: 100%; height: 100%; object-fit: cover; }
+.stage-landscape img, .stage-landscape video { width: 100%; height: 100%; object-fit: cover; }
+.stage-video { display: block; background: #000; }
 .stage-top img { object-position: center top; }
 
 .stage-phones {

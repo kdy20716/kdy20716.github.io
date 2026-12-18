@@ -214,9 +214,31 @@ document.addEventListener("DOMContentLoaded", () => {
         tabs.forEach((t) => t.classList.toggle("active", t === tab));
         views.forEach((v) => v.classList.toggle("active", v.dataset.stage === target));
         if (urlLabel && tab.dataset.label) urlLabel.textContent = tab.dataset.label;
+        syncStageVideos();
       });
     });
   });
+
+  // 트레일러 영상: 화면에 보이고 해당 탭이 열려 있을 때만 (음소거) 자동 재생.
+  const stageVideos = Array.from(document.querySelectorAll(".stage-video"));
+  const visibleStageVideos = new Set();
+  function syncStageVideos() {
+    stageVideos.forEach((v) => {
+      const shouldPlay = visibleStageVideos.has(v) && v.closest(".stage-view")?.classList.contains("active");
+      if (shouldPlay && v.paused) v.play().catch(() => {});
+      else if (!shouldPlay && !v.paused) v.pause();
+    });
+  }
+  if (stageVideos.length && "IntersectionObserver" in window) {
+    const videoObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? visibleStageVideos.add(e.target) : visibleStageVideos.delete(e.target)));
+        syncStageVideos();
+      },
+      { threshold: 0.35 }
+    );
+    stageVideos.forEach((v) => videoObserver.observe(v));
+  }
 
   // --- 8. Sequential Multi-Video Background Playlist -----------------------
   // 재생 순서: 루미 스텔라 → 말랑블라스트 → 웹 게임 → 처음부터 반복.
